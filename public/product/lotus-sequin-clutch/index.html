@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Product — ADiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" id="adiva-fonts-css" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" id="adiva-main-css" href="/assets/css/main.css?ver=1.0.0">
+<link rel="stylesheet" id="adiva-shop-css" href="/assets/css/woocommerce.css?ver=1.0.0">
+<meta name="theme-color" content="#FDEFD4">
+</head>
+<body class="adiva-preview woocommerce single-product has-announcement adiva-demo">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="announcement" data-announcement aria-roledescription="carousel" aria-label="Announcements">
+	<div class="announcement__inner container">
+					<button class="announcement__nav" type="button" data-dir="-1"><svg class="icon icon-left" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg><span class="screen-reader-text">Previous announcement</span></button>
+				<div class="announcement__track" aria-live="polite">
+							<p class="announcement__msg is-active">
+											<a href="/product-category/fall/">THE FALL SALE IS ON: 30% OFF SELECT STYLES</a>
+									</p>
+							<p class="announcement__msg" hidden>
+											<a href="/shipping-info/">FREE SHIPPING ON ORDERS OVER $75</a>
+									</p>
+							<p class="announcement__msg" hidden>
+											<a href="/about-us/">HANDMADE IN INDIA · EVERY PIECE ONE OF A KIND</a>
+									</p>
+					</div>
+					<button class="announcement__nav" type="button" data-dir="1"><svg class="icon icon-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg><span class="screen-reader-text">Next announcement</span></button>
+			</div>
+</div>
+
+<header class="site-header" id="site-header">
+	<div class="site-header__bar container">
+		<div class="site-header__left">
+			<button class="icon-btn menu-btn" type="button" aria-controls="mobile-drawer" aria-expanded="false" data-open="mobile-drawer">
+				<svg class="icon icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>				<span class="screen-reader-text">Open menu</span>
+			</button>
+			<button class="icon-btn search-btn" type="button" aria-controls="search-overlay" aria-expanded="false" data-open="search-overlay">
+				<svg class="icon icon-search" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>				<span class="search-btn__label">Search</span>
+			</button>
+		</div>
+
+		<div class="site-header__brand">
+							<a class="wordmark" href="/" rel="home">
+					<span class="wordmark__name"><span class="wordmark__a">A</span>Diva<svg class="wordmark__swoosh" viewBox="0 0 60 22" aria-hidden="true"><path d="M2 19c8-9 22-15 36-13 8 1 13 5 18 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="27" y="10" width="6" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+					<span class="wordmark__tag">Made in India</span>
+					<span class="screen-reader-text">ADiva</span>
+				</a>
+					</div>
+
+		<div class="site-header__actions">
+			<a class="icon-btn account-btn" href="/my-account/">
+				<svg class="icon icon-user" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.6-4 4.5-6 8-6s6.4 2 8 6"/></svg>				<span class="screen-reader-text">Account</span>
+			</a>
+			<a class="icon-btn wishlist-btn" href="/wishlist/">
+				<svg class="icon icon-heart" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.6 4.5 6.9 4.5c2 0 3.5 1.1 4.3 2.6.8-1.5 2.3-2.6 4.3-2.6 3.3 0 5.2 3.1 4.1 6.2C19.5 15.4 12 20 12 20Z"/></svg>				<span class="badge-count wishlist-count" data-count="0" aria-hidden="true">0</span>
+				<span class="screen-reader-text">Wishlist</span>
+			</a>
+			<a class="icon-btn cart-btn" href="/cart/" data-open="cart-drawer" aria-controls="cart-drawer" aria-expanded="false">
+				<svg class="icon icon-bag" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>				<span class="badge-count"><span class="cart-count" data-count="0">0</span></span>
+				<span class="screen-reader-text">Shopping bag</span>
+			</a>
+		</div>
+	</div>
+
+	<div class="site-header__nav">
+			<nav class="primary-nav" aria-label="Primary">
+		<ul class="primary-nav__list">
+							<li class="primary-nav__item has-mega ">
+					<a class="primary-nav__link" href="/product-category/new/">New In</a>
+											<button class="mega-toggle" type="button" aria-expanded="false" aria-controls="mega-0">
+							<span class="screen-reader-text">Show New In menu</span>
+							<svg class="icon icon-down" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 9 7 7 7-7"/></svg>						</button>
+						<div class="mega" id="mega-0">
+							<div class="mega__inner container">
+								<div class="mega__links">
+									<p class="mega__title">New In</p>
+									<ul class="mega__list">
+																					<li><a href="/product-category/fall/">Fall ’26</a></li>
+																					<li><a href="/product-category/spring-summer/">Spring/Summer ’26</a></li>
+																					<li><a href="/product-category/vacation-shop/">The Vacation Shop</a></li>
+																					<li><a href="/product-category/getaway-edit/">The Getaway Edit</a></li>
+																					<li><a href="/product-category/new/">New Arrivals</a></li>
+																			</ul>
+								</div>
+																<a class="mega__feature" href="/product-category/new/" style="--tint:#F6C9C4" tabindex="-1">
+									<img src="/assets/images/demo/dress.svg" alt="" width="240" height="300" loading="lazy" decoding="async">
+									<span class="mega__feature-text">Fall ’26 has landed</span>
+									<span class="mega__feature-cta">Shop now</span>
+								</a>
+								<img class="mega__bag-art" src="/assets/images/bag-outline.svg" alt="" width="160" height="160" loading="lazy">
+							</div>
+						</div>
+									</li>
+							<li class="primary-nav__item has-mega ">
+					<a class="primary-nav__link" href="/product-category/best-sellers/">Best Sellers</a>
+											<button class="mega-toggle" type="button" aria-expanded="false" aria-controls="mega-1">
+							<span class="screen-reader-text">Show Best Sellers menu</span>
+							<svg class="icon icon-down" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 9 7 7 7-7"/></svg>						</button>
+						<div class="mega" id="mega-1">
+							<div class="mega__inner container">
+								<div class="mega__links">
+									<p class="mega__title">Best Sellers</p>
+									<ul class="mega__list">
+																					<li><a href="/product-category/best-sellers/">Best Sellers</a></li>
+																					<li><a href="/product-category/mahjong-collection/">Mahjong Collection</a></li>
+																					<li><a href="/product-category/make-lemonade-collection/">Make Lemonade Collection</a></li>
+																					<li><a href="/product-category/evil-eye-collection/">Evil Eye Collection</a></li>
+																					<li><a href="/product-category/jaguar-collection/">Jaguar Collection</a></li>
+																					<li><a href="/product-category/animal-print/">Animal Print</a></li>
+																			</ul>
+								</div>
+																<a class="mega__feature" href="/product-category/best-sellers/" style="--tint:#C9D9EE" tabindex="-1">
+									<img src="/assets/images/demo/shoulder.svg" alt="" width="240" height="300" loading="lazy" decoding="async">
+									<span class="mega__feature-text">The pieces you keep coming back for</span>
+									<span class="mega__feature-cta">Shop now</span>
+								</a>
+								<img class="mega__bag-art" src="/assets/images/bag-outline.svg" alt="" width="160" height="160" loading="lazy">
+							</div>
+						</div>
+									</li>
+							<li class="primary-nav__item has-mega ">
+					<a class="primary-nav__link" href="/product-category/handbags/">Handbags</a>
+											<button class="mega-toggle" type="button" aria-expanded="false" aria-controls="mega-2">
+							<span class="screen-reader-text">Show Handbags menu</span>
+							<svg class="icon icon-down" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 9 7 7 7-7"/></svg>						</button>
+						<div class="mega" id="mega-2">
+							<div class="mega__inner container">
+								<div class="mega__links">
+									<p class="mega__title">Handbags</p>
+									<ul class="mega__list is-multi">
+																					<li><a href="/product-category/handbags/">All Bags</a></li>
+																					<li><a href="/product-category/beach-bags/">Beach Bags</a></li>
+																					<li><a href="/product-category/totes/">Totes</a></li>
+																					<li><a href="/product-category/weekenders/">Weekenders</a></li>
+																					<li><a href="/product-category/medium-bags/">Medium Bags</a></li>
+																					<li><a href="/product-category/shoulder-bags/">Shoulder Bags</a></li>
+																					<li><a href="/product-category/clutches/">Clutches</a></li>
+																					<li><a href="/product-category/pouches/">Make Up &amp; Small Pouches</a></li>
+																					<li><a href="/product-category/daphne-bag-collection/">The Daphne Bag Collection</a></li>
+																					<li><a href="/product-category/raffia-collection/">The Raffia Collection</a></li>
+																					<li><a href="/product-category/sienna-bag-collection/">The Sienna Bag Collection</a></li>
+																					<li><a href="/product-category/special-occasion/">Special Occasion</a></li>
+																			</ul>
+								</div>
+																<a class="mega__feature" href="/product-category/handbags/" style="--tint:#F6D9A8" tabindex="-1">
+									<img src="/assets/images/demo/tote.svg" alt="" width="240" height="300" loading="lazy" decoding="async">
+									<span class="mega__feature-text">Hand-embroidered, one stitch at a time</span>
+									<span class="mega__feature-cta">Shop now</span>
+								</a>
+								<img class="mega__bag-art" src="/assets/images/bag-outline.svg" alt="" width="160" height="160" loading="lazy">
+							</div>
+						</div>
+									</li>
+							<li class="primary-nav__item has-mega ">
+					<a class="primary-nav__link" href="/product-category/clothing/">Clothing</a>
+											<button class="mega-toggle" type="button" aria-expanded="false" aria-controls="mega-3">
+							<span class="screen-reader-text">Show Clothing menu</span>
+							<svg class="icon icon-down" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 9 7 7 7-7"/></svg>						</button>
+						<div class="mega" id="mega-3">
+							<div class="mega__inner container">
+								<div class="mega__links">
+									<p class="mega__title">Clothing</p>
+									<ul class="mega__list is-multi">
+																					<li><a href="/product-category/clothing/">All Clothing</a></li>
+																					<li><a href="/product-category/dresses/">Dresses</a></li>
+																					<li><a href="/product-category/tops/">Tops</a></li>
+																					<li><a href="/product-category/bottoms/">Bottoms</a></li>
+																					<li><a href="/product-category/cover-ups/">Cover Ups</a></li>
+																					<li><a href="/product-category/jumpsuits/">Jumpsuits</a></li>
+																					<li><a href="/product-category/outerwear/">Outerwear</a></li>
+																					<li><a href="/product-category/co-ord-sets/">Co-ord Sets</a></li>
+																					<li><a href="/product-category/floral-print/">Floral Print</a></li>
+																					<li><a href="/product-category/animal-print/">Animal Print</a></li>
+																					<li><a href="/product-category/solids/">Solids</a></li>
+																					<li><a href="/product-category/special-occasion/">Special Occasion</a></li>
+																					<li><a href="/product-category/sale/">Final Sale</a></li>
+																					<li><a href="/product-category/atelier/">ADiva Atelier</a></li>
+																			</ul>
+								</div>
+																<a class="mega__feature" href="/product-category/clothing/" style="--tint:#E8DDF0" tabindex="-1">
+									<img src="/assets/images/demo/kaftan.svg" alt="" width="240" height="300" loading="lazy" decoding="async">
+									<span class="mega__feature-text">Hand-block prints, made to move</span>
+									<span class="mega__feature-cta">Shop now</span>
+								</a>
+								<img class="mega__bag-art" src="/assets/images/bag-outline.svg" alt="" width="160" height="160" loading="lazy">
+							</div>
+						</div>
+									</li>
+							<li class="primary-nav__item has-mega ">
+					<a class="primary-nav__link" href="/product-category/accessories/">Accessories</a>
+											<button class="mega-toggle" type="button" aria-expanded="false" aria-controls="mega-4">
+							<span class="screen-reader-text">Show Accessories menu</span>
+							<svg class="icon icon-down" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 9 7 7 7-7"/></svg>						</button>
+						<div class="mega" id="mega-4">
+							<div class="mega__inner container">
+								<div class="mega__links">
+									<p class="mega__title">Accessories</p>
+									<ul class="mega__list">
+																					<li><a href="/product-category/accessories/">All Accessories</a></li>
+																					<li><a href="/product-category/jewelry/">Jewelry</a></li>
+																					<li><a href="/product-category/sandals/">Sandals</a></li>
+																					<li><a href="/product-category/bag-straps/">Bag Straps</a></li>
+																					<li><a href="/product-category/tassels/">Tassels</a></li>
+																					<li><a href="/product-category/bag-charms/">Bag Charms</a></li>
+																			</ul>
+								</div>
+																<a class="mega__feature" href="/product-category/accessories/" style="--tint:#F3D3A5" tabindex="-1">
+									<img src="/assets/images/demo/earrings.svg" alt="" width="240" height="300" loading="lazy" decoding="async">
+									<span class="mega__feature-text">Little finishing touches</span>
+									<span class="mega__feature-cta">Shop now</span>
+								</a>
+								<img class="mega__bag-art" src="/assets/images/bag-outline.svg" alt="" width="160" height="160" loading="lazy">
+							</div>
+						</div>
+									</li>
+							<li class="primary-nav__item has-mega ">
+					<a class="primary-nav__link" href="/gift-guide/">Gift Guide</a>
+											<button class="mega-toggle" type="button" aria-expanded="false" aria-controls="mega-5">
+							<span class="screen-reader-text">Show Gift Guide menu</span>
+							<svg class="icon icon-down" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 9 7 7 7-7"/></svg>						</button>
+						<div class="mega" id="mega-5">
+							<div class="mega__inner container">
+								<div class="mega__links">
+									<p class="mega__title">Gift Guide</p>
+									<ul class="mega__list is-multi">
+																					<li><a href="/gift-guide/">The Gift Guide</a></li>
+																					<li><a href="/product-category/gifts-for-her/">Gifts for Her</a></li>
+																					<li><a href="/product-category/gifts-for-mom/">Gifts for Mom</a></li>
+																					<li><a href="/product-category/gifts-for-the-traveler/">Gifts for the Traveler</a></li>
+																					<li><a href="/product-category/gifts-under-100/">Gifts Under $100</a></li>
+																					<li><a href="/product-category/gifts-under-150/">Gifts Under $150</a></li>
+																					<li><a href="/product-category/gifts-under-200/">Gifts Under $200</a></li>
+																					<li><a href="/product-category/luxury-gifts/">Luxury Gifts</a></li>
+																					<li><a href="/product-category/holiday/">Holiday</a></li>
+																					<li><a href="/product-category/beaded-coin-pouches/">Beaded Coin Pouches</a></li>
+																					<li><a href="/product-category/statement-clutches/">Statement Clutches</a></li>
+																					<li><a href="/product-category/bestselling-gifts/">Bestselling Gifts</a></li>
+																					<li><a href="/product-category/gift-cards/">Gift Cards</a></li>
+																			</ul>
+								</div>
+																<a class="mega__feature" href="/gift-guide/" style="--tint:#F3C6CF" tabindex="-1">
+									<img src="/assets/images/demo/clutch.svg" alt="" width="240" height="300" loading="lazy" decoding="async">
+									<span class="mega__feature-text">Wrapped with love, made by hand</span>
+									<span class="mega__feature-cta">Shop now</span>
+								</a>
+								<img class="mega__bag-art" src="/assets/images/bag-outline.svg" alt="" width="160" height="160" loading="lazy">
+							</div>
+						</div>
+									</li>
+							<li class="primary-nav__item is-sale">
+					<a class="primary-nav__link" href="/product-category/sale/">Sale</a>
+									</li>
+							<li class="primary-nav__item has-mega ">
+					<a class="primary-nav__link" href="/about-us/">About Us</a>
+											<button class="mega-toggle" type="button" aria-expanded="false" aria-controls="mega-7">
+							<span class="screen-reader-text">Show About Us menu</span>
+							<svg class="icon icon-down" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 9 7 7 7-7"/></svg>						</button>
+						<div class="mega" id="mega-7">
+							<div class="mega__inner container">
+								<div class="mega__links">
+									<p class="mega__title">About Us</p>
+									<ul class="mega__list">
+																					<li><a href="/about-us/">About Us</a></li>
+																					<li><a href="/our-story/">Our Story</a></li>
+																					<li><a href="/sustainability/">Sustainability</a></li>
+																					<li><a href="/behind-the-product/">Behind the Product</a></li>
+																			</ul>
+								</div>
+																<a class="mega__feature" href="/about-us/" style="--tint:#EFD8B4" tabindex="-1">
+									<img src="/assets/images/demo/round.svg" alt="" width="240" height="300" loading="lazy" decoding="async">
+									<span class="mega__feature-text">Meet the hands behind every piece</span>
+									<span class="mega__feature-cta">Shop now</span>
+								</a>
+								<img class="mega__bag-art" src="/assets/images/bag-outline.svg" alt="" width="160" height="160" loading="lazy">
+							</div>
+						</div>
+									</li>
+					</ul>
+	</nav>
+		</div>
+</header>
+
+<main id="main" class="site-main" tabindex="-1">
+<div id="product-9007" class="product-page product" data-track-recent="{&quot;id&quot;:9007,&quot;title&quot;:&quot;Lotus Sequin Clutch&quot;,&quot;url&quot;:&quot;/product/lotus-sequin-clutch/&quot;,&quot;image&quot;:&quot;/assets/images/demo/clutch.svg&quot;,&quot;alt&quot;:&quot;Lotus Sequin Clutch&quot;,&quot;bg&quot;:&quot;#F8D5C2&quot;,&quot;gallery&quot;:[&quot;/assets/images/demo/clutch.svg&quot;,&quot;/assets/images/demo/clutch.svg&quot;,&quot;/assets/images/demo/clutch.svg&quot;,&quot;/assets/images/demo/clutch.svg&quot;],&quot;gbgs&quot;:[&quot;#F8D5C2&quot;,&quot;#FCEED3&quot;,&quot;#F8D5C2&quot;,&quot;#F7E3C4&quot;],&quot;price&quot;:&quot;&lt;div class=\&quot;price\&quot;&gt;&lt;span class=\&quot;price__current\&quot;&gt;$79&lt;/span&gt;&lt;/div&gt;&quot;,&quot;rating&quot;:&quot;&lt;div class=\&quot;rating\&quot; role=\&quot;img\&quot; aria-label=\&quot;Rated 4.7 out of 5 from 58 votes\&quot;&gt;&lt;span class=\&quot;rating__stars\&quot; style=\&quot;--pct:94%\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;/span&gt;&lt;span class=\&quot;rating__value\&quot; aria-hidden=\&quot;true\&quot;&gt;4.7 &lt;span class=\&quot;rating__count\&quot;&gt;· 58 votes&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&quot;,&quot;short&quot;:&quot;Glass beads and sequins hand-set one by one — an evening clutch that catches every light.&quot;,&quot;sizes&quot;:[],&quot;cart&quot;:&quot;&quot;,&quot;type&quot;:&quot;simple&quot;,&quot;inStock&quot;:true}">
+	<div class="container">
+					<nav class="breadcrumb" aria-label="Breadcrumb">
+				<a href="/">Home</a> <span aria-hidden="true">/</span>
+									<a href="/product-category/handbags/">Handbags</a> <span aria-hidden="true">/</span>
+								<span aria-current="page">Lotus Sequin Clutch</span>
+			</nav>
+		
+		<div class="product-layout">
+			<div class="gallery" data-gallery>
+				<div class="gallery__main" data-zoom style="--tint:#F8D5C2">
+					<img class="gallery__img" src="/assets/images/demo/clutch.svg" alt="Lotus Sequin Clutch" width="1000" height="1250" fetchpriority="high" decoding="async">
+					<span class="gallery__hint" aria-hidden="true"><svg class="icon icon-search" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg> Hover or tap to zoom</span>
+				</div>
+									<ul class="gallery__thumbs" role="list" aria-label="Product images">
+													<li>
+								<button type="button" class="gallery__thumb is-active" data-src="/assets/images/demo/clutch.svg" data-tint="#F8D5C2" aria-pressed="true" style="--tint:#F8D5C2">
+									<img src="/assets/images/demo/clutch.svg" alt="" width="120" height="150" loading="lazy" decoding="async">
+									<span class="screen-reader-text">Show image 1</span>
+								</button>
+							</li>
+													<li>
+								<button type="button" class="gallery__thumb" data-src="/assets/images/demo/clutch.svg" data-tint="#FCEED3" aria-pressed="false" style="--tint:#FCEED3">
+									<img src="/assets/images/demo/clutch.svg" alt="" width="120" height="150" loading="lazy" decoding="async">
+									<span class="screen-reader-text">Show image 2</span>
+								</button>
+							</li>
+													<li>
+								<button type="button" class="gallery__thumb" data-src="/assets/images/demo/clutch.svg" data-tint="#F8D5C2" aria-pressed="false" style="--tint:#F8D5C2">
+									<img src="/assets/images/demo/clutch.svg" alt="" width="120" height="150" loading="lazy" decoding="async">
+									<span class="screen-reader-text">Show image 3</span>
+								</button>
+							</li>
+													<li>
+								<button type="button" class="gallery__thumb" data-src="/assets/images/demo/clutch.svg" data-tint="#F7E3C4" aria-pressed="false" style="--tint:#F7E3C4">
+									<img src="/assets/images/demo/clutch.svg" alt="" width="120" height="150" loading="lazy" decoding="async">
+									<span class="screen-reader-text">Show image 4</span>
+								</button>
+							</li>
+													<li>
+								<button type="button" class="gallery__thumb" data-src="/assets/images/demo/clutch.svg" data-tint="#F8D5C2" aria-pressed="false" style="--tint:#F8D5C2">
+									<img src="/assets/images/demo/clutch.svg" alt="" width="120" height="150" loading="lazy" decoding="async">
+									<span class="screen-reader-text">Show image 5</span>
+								</button>
+							</li>
+													<li>
+								<button type="button" class="gallery__thumb" data-src="/assets/images/demo/clutch.svg" data-tint="#FBE8DA" aria-pressed="false" style="--tint:#FBE8DA">
+									<img src="/assets/images/demo/clutch.svg" alt="" width="120" height="150" loading="lazy" decoding="async">
+									<span class="screen-reader-text">Show image 6</span>
+								</button>
+							</li>
+											</ul>
+							</div>
+
+			<div class="product-info">
+				<div class="product-info__head">
+					<h1 class="product-title">Lotus Sequin Clutch</h1>
+					<button class="icon-btn icon-btn--outline wish-toggle" type="button" aria-pressed="false" data-id="9007">
+						<svg class="icon icon-heart" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.6 4.5 6.9 4.5c2 0 3.5 1.1 4.3 2.6.8-1.5 2.3-2.6 4.3-2.6 3.3 0 5.2 3.1 4.1 6.2C19.5 15.4 12 20 12 20Z"/></svg><span class="screen-reader-text">Add to wishlist</span>
+					</button>
+				</div>
+									<a class="product-rating" href="#product-reviews"><div class="rating" role="img" aria-label="Rated 4.7 out of 5 from 58 votes"><span class="rating__stars" style="--pct:94%" aria-hidden="true"></span><span class="rating__value" aria-hidden="true">4.7 <span class="rating__count">· 58 votes</span></span></div></a>
+								<div class="product-price">
+					<div class="price"><span class="price__current">$79</span></div>									</div>
+									<p class="product-short">Glass beads and sequins hand-set one by one — an evening clutch that catches every light.</p>
+				
+				<div class="product-buy">
+											<form class="cart demo-cart" data-demo-cart action="#" method="post">
+														<div class="buy-row">
+								<div class="quantity">
+									<label class="screen-reader-text" for="qty">Quantity</label>
+									<input class="qty" id="qty" type="number" name="quantity" value="1" min="1" max="10" inputmode="numeric">
+								</div>
+								<button type="submit" class="button single_add_to_cart_button">Add to bag</button>
+							</div>
+							<button type="submit" class="button button--outline buy-now" data-buy-now>Buy now</button>
+						</form>
+									</div>
+
+				<ul class="mini-promise" role="list">
+					<li><svg class="icon icon-hand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V11M10 10V4a1.5 1.5 0 0 1 3 0v6M13 10V5a1.5 1.5 0 0 1 3 0v7"/><path d="M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-5-2.7L4 14.5a1.6 1.6 0 0 1 2.6-1.8L7 13.5"/></svg> Handmade</li>
+					<li><svg class="icon icon-leaf" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Z"/><path d="M5 19 13 11"/></svg> Sustainably made</li>
+					<li><svg class="icon icon-rabbit" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9C8 5 8.5 2 10 2s2 4 1.5 7M13 9c.5-4 1.5-7 3-6.5S17 6 15 9.5"/><path d="M6 15a6 5.5 0 0 1 12 0c0 3-2.5 5-6 5s-6-2-6-5Z"/><circle cx="10" cy="14" r=".6" fill="currentColor"/><circle cx="14" cy="14" r=".6" fill="currentColor"/></svg> Cruelty free</li>
+				</ul>
+
+				<div class="accordion" data-accordion>
+					<div class="accordion__item">
+						<h2 class="accordion__heading"><button type="button" aria-expanded="true" aria-controls="acc-desc" id="acc-desc-btn">Description<svg class="icon icon-plus" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button></h2>
+						<div class="accordion__panel entry-content" id="acc-desc" role="region" aria-labelledby="acc-desc-btn">
+							<p>Glass beads and sequins hand-set one by one — an evening clutch that catches every light. Every piece passes through several pairs of hands — a sketch, a hand-carved stamp, hours of needlework — so no two are ever exactly alike.</p><ul><li>Handmade in India by ADiva artisans</li><li>Natural and recycled fibres, azo-free dyes</li><li>Spot clean gently; store in the cotton dust bag provided</li><li>Small variations in colour and stitch are the mark of hand craft</li></ul>						</div>
+					</div>
+					<div class="accordion__item">
+						<h2 class="accordion__heading"><button type="button" aria-expanded="false" aria-controls="acc-ship" id="acc-ship-btn">Shipping &amp; returns<svg class="icon icon-plus" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button></h2>
+						<div class="accordion__panel entry-content" id="acc-ship" role="region" aria-labelledby="acc-ship-btn" hidden>
+															<p>Free standard shipping on orders over $75. Orders are hand-checked and dispatched within 1–2 business days; delivery usually takes 5–12 business days.</p>
+															<p>Returns are accepted within 30 days for unused items with tags attached. A small processing fee may apply to non-defective returns. Final-sale items cannot be returned.</p>
+																					<p><a class="link-underline" href="/return-policy/">Read the full return policy</a></p>
+						</div>
+					</div>
+									</div>
+			</div>
+		</div>
+	</div>
+
+	<section class="section promise-strip" aria-labelledby="promise-strip-title">
+		<div class="container">
+			<h2 class="promise-strip__title" id="promise-strip-title">Our promise to you</h2>
+			<ul class="promise-strip__list" role="list">
+				<li><svg class="icon icon-hand" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V11M10 10V4a1.5 1.5 0 0 1 3 0v6M13 10V5a1.5 1.5 0 0 1 3 0v7"/><path d="M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-5-2.7L4 14.5a1.6 1.6 0 0 1 2.6-1.8L7 13.5"/></svg><strong>Handmade</strong><span>Made by artisan hands in India — never mass produced.</span></li>
+				<li><svg class="icon icon-leaf" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Z"/><path d="M5 19 13 11"/></svg><strong>Sustainably made</strong><span>Small batches, natural fibres and low waste.</span></li>
+				<li><svg class="icon icon-globe" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><strong>Fair trade</strong><span>Fair wages and long-term artisan partnerships.</span></li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="trust" aria-label="Why shop with us">
+	<div class="container">
+		<ul class="trust__list" role="list">
+							<li class="trust__item">
+					<span class="trust__icon"><svg class="icon icon-truck" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+					<span class="trust__text"><strong>Free shipping</strong><span>On orders above $75</span></span>
+				</li>
+							<li class="trust__item">
+					<span class="trust__icon"><svg class="icon icon-lock" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+					<span class="trust__text"><strong>Secure checkout</strong><span>Encrypted, trusted payments</span></span>
+				</li>
+							<li class="trust__item">
+					<span class="trust__icon"><svg class="icon icon-return" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span>
+					<span class="trust__text"><strong>Easy returns</strong><span>30-day return policy</span></span>
+				</li>
+							<li class="trust__item">
+					<span class="trust__icon"><svg class="icon icon-award" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></span>
+					<span class="trust__text"><strong>Quality guarantee</strong><span>Fair trade &amp; hand-checked</span></span>
+				</li>
+					</ul>
+	</div>
+</section>
+
+	<section class="section carousel-section " aria-labelledby="you-may-also-like-title">
+	<div class="container">
+			<div class="section-head">
+		<div class="section-head__text">
+						<h2 class="section-title" id="you-may-also-like-title">You may also like</h2>
+			<span class="flourish section-head__flourish" aria-hidden="true"><svg viewBox="0 0 240 14" preserveAspectRatio="none"><path d="M0 7 H96 Q104 3 108 7" fill="none" stroke="currentColor" stroke-width="1"/><path d="M240 7 H144 Q136 11 132 7" fill="none" stroke="currentColor" stroke-width="1"/><path d="M120 1 126 7 120 13 114 7Z" fill="currentColor"/><circle cx="108.5" cy="7" r="1.6" fill="currentColor"/><circle cx="131.5" cy="7" r="1.6" fill="currentColor"/></svg></span>		</div>
+			</div>
+			<div class="carousel" data-carousel>
+			<button class="carousel__arrow carousel__arrow--prev" type="button" data-prev disabled>
+				<svg class="icon icon-left" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg><span class="screen-reader-text">Previous products</span>
+			</button>
+			<ul class="carousel__track" role="list" tabindex="0" aria-label="You may also like">
+									<li class="carousel__slide">
+						<article class="card" data-product="{&quot;id&quot;:9000,&quot;title&quot;:&quot;Marigold Zardozi Tote&quot;,&quot;url&quot;:&quot;/product/marigold-zardozi-tote/&quot;,&quot;image&quot;:&quot;/assets/images/demo/tote.svg&quot;,&quot;alt&quot;:&quot;Marigold Zardozi Tote&quot;,&quot;bg&quot;:&quot;#F6D9A8&quot;,&quot;gallery&quot;:[&quot;/assets/images/demo/tote.svg&quot;,&quot;/assets/images/demo/tote.svg&quot;,&quot;/assets/images/demo/tote.svg&quot;,&quot;/assets/images/demo/tote.svg&quot;],&quot;gbgs&quot;:[&quot;#F6D9A8&quot;,&quot;#FCEED3&quot;,&quot;#F6D9A8&quot;,&quot;#F7E3C4&quot;],&quot;price&quot;:&quot;&lt;div class=\&quot;price\&quot;&gt;&lt;span class=\&quot;price__sale\&quot;&gt;&lt;span class=\&quot;screen-reader-text\&quot;&gt;Sale price&lt;/span&gt;$128&lt;/span&gt;&lt;del class=\&quot;price__regular\&quot;&gt;&lt;span class=\&quot;screen-reader-text\&quot;&gt;Regular price&lt;/span&gt;$178&lt;/del&gt;&lt;/div&gt;&quot;,&quot;rating&quot;:&quot;&lt;div class=\&quot;rating\&quot; role=\&quot;img\&quot; aria-label=\&quot;Rated 4.9 out of 5 from 289 votes\&quot;&gt;&lt;span class=\&quot;rating__stars\&quot; style=\&quot;--pct:98%\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;/span&gt;&lt;span class=\&quot;rating__value\&quot; aria-hidden=\&quot;true\&quot;&gt;4.9 &lt;span class=\&quot;rating__count\&quot;&gt;· 289 votes&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&quot;,&quot;short&quot;:&quot;A roomy everyday tote, hand-embroidered in metallic zardozi thread on cotton canvas.&quot;,&quot;sizes&quot;:[],&quot;cart&quot;:&quot;&quot;,&quot;type&quot;:&quot;simple&quot;,&quot;inStock&quot;:true}" data-id="9000">
+	<div class="card__media" style="--tint:#F6D9A8">
+		<a class="card__img-link" href="/product/marigold-zardozi-tote/" tabindex="-1" aria-hidden="true">
+			<img class="card__img" src="/assets/images/demo/tote.svg" alt="" width="600" height="750" loading="lazy" decoding="async">
+							<span class="card__alt-tint" style="--tint2:#FCEED3"></span>
+					</a>
+		<div class="card__badges">
+							<span class="tag tag--sale">28% off</span>
+								</div>
+		<button class="card__wish wish-toggle" type="button" aria-pressed="false" data-id="9000">
+			<svg class="icon icon-heart" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.6 4.5 6.9 4.5c2 0 3.5 1.1 4.3 2.6.8-1.5 2.3-2.6 4.3-2.6 3.3 0 5.2 3.1 4.1 6.2C19.5 15.4 12 20 12 20Z"/></svg>			<span class="screen-reader-text">Add Marigold Zardozi Tote to wishlist</span>
+		</button>
+		<button class="card__quick" type="button" data-quick-view>
+			<svg class="icon icon-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>			<span>Quick view</span>
+			<span class="screen-reader-text">Marigold Zardozi Tote</span>
+		</button>
+	</div>
+	<div class="card__body">
+		<h3 class="card__title"><a href="/product/marigold-zardozi-tote/">Marigold Zardozi Tote</a></h3>
+		<div class="price"><span class="price__sale"><span class="screen-reader-text">Sale price</span>$128</span><del class="price__regular"><span class="screen-reader-text">Regular price</span>$178</del></div>		<div class="rating" role="img" aria-label="Rated 4.9 out of 5 from 289 votes"><span class="rating__stars" style="--pct:98%" aria-hidden="true"></span><span class="rating__value" aria-hidden="true">4.9</span></div>	</div>
+</article>
+					</li>
+									<li class="carousel__slide">
+						<article class="card" data-product="{&quot;id&quot;:9001,&quot;title&quot;:&quot;Rani Beaded Evening Clutch&quot;,&quot;url&quot;:&quot;/product/rani-beaded-clutch/&quot;,&quot;image&quot;:&quot;/assets/images/demo/clutch.svg&quot;,&quot;alt&quot;:&quot;Rani Beaded Evening Clutch&quot;,&quot;bg&quot;:&quot;#F3C6CF&quot;,&quot;gallery&quot;:[&quot;/assets/images/demo/clutch.svg&quot;,&quot;/assets/images/demo/clutch.svg&quot;,&quot;/assets/images/demo/clutch.svg&quot;,&quot;/assets/images/demo/clutch.svg&quot;],&quot;gbgs&quot;:[&quot;#F3C6CF&quot;,&quot;#FCEED3&quot;,&quot;#F3C6CF&quot;,&quot;#F7E3C4&quot;],&quot;price&quot;:&quot;&lt;div class=\&quot;price\&quot;&gt;&lt;span class=\&quot;price__current\&quot;&gt;$89&lt;/span&gt;&lt;/div&gt;&quot;,&quot;rating&quot;:&quot;&lt;div class=\&quot;rating\&quot; role=\&quot;img\&quot; aria-label=\&quot;Rated 4.9 out of 5 from 164 votes\&quot;&gt;&lt;span class=\&quot;rating__stars\&quot; style=\&quot;--pct:98%\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;/span&gt;&lt;span class=\&quot;rating__value\&quot; aria-hidden=\&quot;true\&quot;&gt;4.9 &lt;span class=\&quot;rating__count\&quot;&gt;· 164 votes&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&quot;,&quot;short&quot;:&quot;Glass beads and sequins hand-set one by one — an evening clutch that catches every light.&quot;,&quot;sizes&quot;:[],&quot;cart&quot;:&quot;&quot;,&quot;type&quot;:&quot;simple&quot;,&quot;inStock&quot;:true}" data-id="9001">
+	<div class="card__media" style="--tint:#F3C6CF">
+		<a class="card__img-link" href="/product/rani-beaded-clutch/" tabindex="-1" aria-hidden="true">
+			<img class="card__img" src="/assets/images/demo/clutch.svg" alt="" width="600" height="750" loading="lazy" decoding="async">
+							<span class="card__alt-tint" style="--tint2:#FCEED3"></span>
+					</a>
+		<div class="card__badges">
+								</div>
+		<button class="card__wish wish-toggle" type="button" aria-pressed="false" data-id="9001">
+			<svg class="icon icon-heart" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.6 4.5 6.9 4.5c2 0 3.5 1.1 4.3 2.6.8-1.5 2.3-2.6 4.3-2.6 3.3 0 5.2 3.1 4.1 6.2C19.5 15.4 12 20 12 20Z"/></svg>			<span class="screen-reader-text">Add Rani Beaded Evening Clutch to wishlist</span>
+		</button>
+		<button class="card__quick" type="button" data-quick-view>
+			<svg class="icon icon-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>			<span>Quick view</span>
+			<span class="screen-reader-text">Rani Beaded Evening Clutch</span>
+		</button>
+	</div>
+	<div class="card__body">
+		<h3 class="card__title"><a href="/product/rani-beaded-clutch/">Rani Beaded Evening Clutch</a></h3>
+		<div class="price"><span class="price__current">$89</span></div>		<div class="rating" role="img" aria-label="Rated 4.9 out of 5 from 164 votes"><span class="rating__stars" style="--pct:98%" aria-hidden="true"></span><span class="rating__value" aria-hidden="true">4.9</span></div>	</div>
+</article>
+					</li>
+									<li class="carousel__slide">
+						<article class="card" data-product="{&quot;id&quot;:9002,&quot;title&quot;:&quot;Jaipur Sun Woven Round Bag&quot;,&quot;url&quot;:&quot;/product/jaipur-sun-round-bag/&quot;,&quot;image&quot;:&quot;/assets/images/demo/round.svg&quot;,&quot;alt&quot;:&quot;Jaipur Sun Woven Round Bag&quot;,&quot;bg&quot;:&quot;#EFD8B4&quot;,&quot;gallery&quot;:[&quot;/assets/images/demo/round.svg&quot;,&quot;/assets/images/demo/round.svg&quot;,&quot;/assets/images/demo/round.svg&quot;,&quot;/assets/images/demo/round.svg&quot;],&quot;gbgs&quot;:[&quot;#EFD8B4&quot;,&quot;#FCEED3&quot;,&quot;#EFD8B4&quot;,&quot;#F7E3C4&quot;],&quot;price&quot;:&quot;&lt;div class=\&quot;price\&quot;&gt;&lt;span class=\&quot;price__sale\&quot;&gt;&lt;span class=\&quot;screen-reader-text\&quot;&gt;Sale price&lt;/span&gt;$74&lt;/span&gt;&lt;del class=\&quot;price__regular\&quot;&gt;&lt;span class=\&quot;screen-reader-text\&quot;&gt;Regular price&lt;/span&gt;$98&lt;/del&gt;&lt;/div&gt;&quot;,&quot;rating&quot;:&quot;&lt;div class=\&quot;rating\&quot; role=\&quot;img\&quot; aria-label=\&quot;Rated 4.8 out of 5 from 412 votes\&quot;&gt;&lt;span class=\&quot;rating__stars\&quot; style=\&quot;--pct:96%\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;/span&gt;&lt;span class=\&quot;rating__value\&quot; aria-hidden=\&quot;true\&quot;&gt;4.8 &lt;span class=\&quot;rating__count\&quot;&gt;· 412 votes&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&quot;,&quot;short&quot;:&quot;Sun-bleached jute, hand-coiled into a perfect circle with a soft leather strap.&quot;,&quot;sizes&quot;:[],&quot;cart&quot;:&quot;&quot;,&quot;type&quot;:&quot;simple&quot;,&quot;inStock&quot;:true}" data-id="9002">
+	<div class="card__media" style="--tint:#EFD8B4">
+		<a class="card__img-link" href="/product/jaipur-sun-round-bag/" tabindex="-1" aria-hidden="true">
+			<img class="card__img" src="/assets/images/demo/round.svg" alt="" width="600" height="750" loading="lazy" decoding="async">
+							<span class="card__alt-tint" style="--tint2:#FCEED3"></span>
+					</a>
+		<div class="card__badges">
+							<span class="tag tag--sale">24% off</span>
+								</div>
+		<button class="card__wish wish-toggle" type="button" aria-pressed="false" data-id="9002">
+			<svg class="icon icon-heart" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.6 4.5 6.9 4.5c2 0 3.5 1.1 4.3 2.6.8-1.5 2.3-2.6 4.3-2.6 3.3 0 5.2 3.1 4.1 6.2C19.5 15.4 12 20 12 20Z"/></svg>			<span class="screen-reader-text">Add Jaipur Sun Woven Round Bag to wishlist</span>
+		</button>
+		<button class="card__quick" type="button" data-quick-view>
+			<svg class="icon icon-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>			<span>Quick view</span>
+			<span class="screen-reader-text">Jaipur Sun Woven Round Bag</span>
+		</button>
+	</div>
+	<div class="card__body">
+		<h3 class="card__title"><a href="/product/jaipur-sun-round-bag/">Jaipur Sun Woven Round Bag</a></h3>
+		<div class="price"><span class="price__sale"><span class="screen-reader-text">Sale price</span>$74</span><del class="price__regular"><span class="screen-reader-text">Regular price</span>$98</del></div>		<div class="rating" role="img" aria-label="Rated 4.8 out of 5 from 412 votes"><span class="rating__stars" style="--pct:96%" aria-hidden="true"></span><span class="rating__value" aria-hidden="true">4.8</span></div>	</div>
+</article>
+					</li>
+									<li class="carousel__slide">
+						<article class="card" data-product="{&quot;id&quot;:9003,&quot;title&quot;:&quot;Kesar Embroidered Shoulder Bag&quot;,&quot;url&quot;:&quot;/product/kesar-embroidered-shoulder-bag/&quot;,&quot;image&quot;:&quot;/assets/images/demo/shoulder.svg&quot;,&quot;alt&quot;:&quot;Kesar Embroidered Shoulder Bag&quot;,&quot;bg&quot;:&quot;#F2C9B5&quot;,&quot;gallery&quot;:[&quot;/assets/images/demo/shoulder.svg&quot;,&quot;/assets/images/demo/shoulder.svg&quot;,&quot;/assets/images/demo/shoulder.svg&quot;,&quot;/assets/images/demo/shoulder.svg&quot;],&quot;gbgs&quot;:[&quot;#F2C9B5&quot;,&quot;#FCEED3&quot;,&quot;#F2C9B5&quot;,&quot;#F7E3C4&quot;],&quot;price&quot;:&quot;&lt;div class=\&quot;price\&quot;&gt;&lt;span class=\&quot;price__current\&quot;&gt;$96&lt;/span&gt;&lt;/div&gt;&quot;,&quot;rating&quot;:&quot;&lt;div class=\&quot;rating\&quot; role=\&quot;img\&quot; aria-label=\&quot;Rated 4.9 out of 5 from 97 votes\&quot;&gt;&lt;span class=\&quot;rating__stars\&quot; style=\&quot;--pct:98%\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;/span&gt;&lt;span class=\&quot;rating__value\&quot; aria-hidden=\&quot;true\&quot;&gt;4.9 &lt;span class=\&quot;rating__count\&quot;&gt;· 97 votes&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&quot;,&quot;short&quot;:&quot;A structured shoulder bag with hand-stamped motifs and tonal thread embroidery.&quot;,&quot;sizes&quot;:[],&quot;cart&quot;:&quot;&quot;,&quot;type&quot;:&quot;simple&quot;,&quot;inStock&quot;:true}" data-id="9003">
+	<div class="card__media" style="--tint:#F2C9B5">
+		<a class="card__img-link" href="/product/kesar-embroidered-shoulder-bag/" tabindex="-1" aria-hidden="true">
+			<img class="card__img" src="/assets/images/demo/shoulder.svg" alt="" width="600" height="750" loading="lazy" decoding="async">
+							<span class="card__alt-tint" style="--tint2:#FCEED3"></span>
+					</a>
+		<div class="card__badges">
+							<span class="tag">New</span>
+								</div>
+		<button class="card__wish wish-toggle" type="button" aria-pressed="false" data-id="9003">
+			<svg class="icon icon-heart" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.6 4.5 6.9 4.5c2 0 3.5 1.1 4.3 2.6.8-1.5 2.3-2.6 4.3-2.6 3.3 0 5.2 3.1 4.1 6.2C19.5 15.4 12 20 12 20Z"/></svg>			<span class="screen-reader-text">Add Kesar Embroidered Shoulder Bag to wishlist</span>
+		</button>
+		<button class="card__quick" type="button" data-quick-view>
+			<svg class="icon icon-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>			<span>Quick view</span>
+			<span class="screen-reader-text">Kesar Embroidered Shoulder Bag</span>
+		</button>
+	</div>
+	<div class="card__body">
+		<h3 class="card__title"><a href="/product/kesar-embroidered-shoulder-bag/">Kesar Embroidered Shoulder Bag</a></h3>
+		<div class="price"><span class="price__current">$96</span></div>		<div class="rating" role="img" aria-label="Rated 4.9 out of 5 from 97 votes"><span class="rating__stars" style="--pct:98%" aria-hidden="true"></span><span class="rating__value" aria-hidden="true">4.9</span></div>	</div>
+</article>
+					</li>
+									<li class="carousel__slide">
+						<article class="card" data-product="{&quot;id&quot;:9004,&quot;title&quot;:&quot;Goa Shoreline Beach Bag&quot;,&quot;url&quot;:&quot;/product/goa-shoreline-beach-bag/&quot;,&quot;image&quot;:&quot;/assets/images/demo/beach.svg&quot;,&quot;alt&quot;:&quot;Goa Shoreline Beach Bag&quot;,&quot;bg&quot;:&quot;#CFE3DF&quot;,&quot;gallery&quot;:[&quot;/assets/images/demo/beach.svg&quot;,&quot;/assets/images/demo/beach.svg&quot;,&quot;/assets/images/demo/beach.svg&quot;,&quot;/assets/images/demo/beach.svg&quot;],&quot;gbgs&quot;:[&quot;#CFE3DF&quot;,&quot;#FCEED3&quot;,&quot;#CFE3DF&quot;,&quot;#F7E3C4&quot;],&quot;price&quot;:&quot;&lt;div class=\&quot;price\&quot;&gt;&lt;span class=\&quot;price__sale\&quot;&gt;&lt;span class=\&quot;screen-reader-text\&quot;&gt;Sale price&lt;/span&gt;$68&lt;/span&gt;&lt;del class=\&quot;price__regular\&quot;&gt;&lt;span class=\&quot;screen-reader-text\&quot;&gt;Regular price&lt;/span&gt;$85&lt;/del&gt;&lt;/div&gt;&quot;,&quot;rating&quot;:&quot;&lt;div class=\&quot;rating\&quot; role=\&quot;img\&quot; aria-label=\&quot;Rated 4.8 out of 5 from 203 votes\&quot;&gt;&lt;span class=\&quot;rating__stars\&quot; style=\&quot;--pct:96%\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;/span&gt;&lt;span class=\&quot;rating__value\&quot; aria-hidden=\&quot;true\&quot;&gt;4.8 &lt;span class=\&quot;rating__count\&quot;&gt;· 203 votes&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&quot;,&quot;short&quot;:&quot;Hand-woven raffia with cotton tassels, sized for towel, book and sunscreen.&quot;,&quot;sizes&quot;:[],&quot;cart&quot;:&quot;&quot;,&quot;type&quot;:&quot;simple&quot;,&quot;inStock&quot;:true}" data-id="9004">
+	<div class="card__media" style="--tint:#CFE3DF">
+		<a class="card__img-link" href="/product/goa-shoreline-beach-bag/" tabindex="-1" aria-hidden="true">
+			<img class="card__img" src="/assets/images/demo/beach.svg" alt="" width="600" height="750" loading="lazy" decoding="async">
+							<span class="card__alt-tint" style="--tint2:#FCEED3"></span>
+					</a>
+		<div class="card__badges">
+							<span class="tag tag--sale">20% off</span>
+								</div>
+		<button class="card__wish wish-toggle" type="button" aria-pressed="false" data-id="9004">
+			<svg class="icon icon-heart" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.6 4.5 6.9 4.5c2 0 3.5 1.1 4.3 2.6.8-1.5 2.3-2.6 4.3-2.6 3.3 0 5.2 3.1 4.1 6.2C19.5 15.4 12 20 12 20Z"/></svg>			<span class="screen-reader-text">Add Goa Shoreline Beach Bag to wishlist</span>
+		</button>
+		<button class="card__quick" type="button" data-quick-view>
+			<svg class="icon icon-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>			<span>Quick view</span>
+			<span class="screen-reader-text">Goa Shoreline Beach Bag</span>
+		</button>
+	</div>
+	<div class="card__body">
+		<h3 class="card__title"><a href="/product/goa-shoreline-beach-bag/">Goa Shoreline Beach Bag</a></h3>
+		<div class="price"><span class="price__sale"><span class="screen-reader-text">Sale price</span>$68</span><del class="price__regular"><span class="screen-reader-text">Regular price</span>$85</del></div>		<div class="rating" role="img" aria-label="Rated 4.8 out of 5 from 203 votes"><span class="rating__stars" style="--pct:96%" aria-hidden="true"></span><span class="rating__value" aria-hidden="true">4.8</span></div>	</div>
+</article>
+					</li>
+									<li class="carousel__slide">
+						<article class="card" data-product="{&quot;id&quot;:9005,&quot;title&quot;:&quot;Mehndi Mirror-Work Pouch&quot;,&quot;url&quot;:&quot;/product/mehndi-mirror-pouch/&quot;,&quot;image&quot;:&quot;/assets/images/demo/pouch.svg&quot;,&quot;alt&quot;:&quot;Mehndi Mirror-Work Pouch&quot;,&quot;bg&quot;:&quot;#E9D3E8&quot;,&quot;gallery&quot;:[&quot;/assets/images/demo/pouch.svg&quot;,&quot;/assets/images/demo/pouch.svg&quot;,&quot;/assets/images/demo/pouch.svg&quot;,&quot;/assets/images/demo/pouch.svg&quot;],&quot;gbgs&quot;:[&quot;#E9D3E8&quot;,&quot;#FCEED3&quot;,&quot;#E9D3E8&quot;,&quot;#F7E3C4&quot;],&quot;price&quot;:&quot;&lt;div class=\&quot;price\&quot;&gt;&lt;span class=\&quot;price__current\&quot;&gt;$38&lt;/span&gt;&lt;/div&gt;&quot;,&quot;rating&quot;:&quot;&lt;div class=\&quot;rating\&quot; role=\&quot;img\&quot; aria-label=\&quot;Rated 4.9 out of 5 from 151 votes\&quot;&gt;&lt;span class=\&quot;rating__stars\&quot; style=\&quot;--pct:98%\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;/span&gt;&lt;span class=\&quot;rating__value\&quot; aria-hidden=\&quot;true\&quot;&gt;4.9 &lt;span class=\&quot;rating__count\&quot;&gt;· 151 votes&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&quot;,&quot;short&quot;:&quot;Tiny mirrors stitched in by hand — the pouch for lipstick, keys and little treasures.&quot;,&quot;sizes&quot;:[],&quot;cart&quot;:&quot;&quot;,&quot;type&quot;:&quot;simple&quot;,&quot;inStock&quot;:true}" data-id="9005">
+	<div class="card__media" style="--tint:#E9D3E8">
+		<a class="card__img-link" href="/product/mehndi-mirror-pouch/" tabindex="-1" aria-hidden="true">
+			<img class="card__img" src="/assets/images/demo/pouch.svg" alt="" width="600" height="750" loading="lazy" decoding="async">
+							<span class="card__alt-tint" style="--tint2:#FCEED3"></span>
+					</a>
+		<div class="card__badges">
+								</div>
+		<button class="card__wish wish-toggle" type="button" aria-pressed="false" data-id="9005">
+			<svg class="icon icon-heart" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.6 4.5 6.9 4.5c2 0 3.5 1.1 4.3 2.6.8-1.5 2.3-2.6 4.3-2.6 3.3 0 5.2 3.1 4.1 6.2C19.5 15.4 12 20 12 20Z"/></svg>			<span class="screen-reader-text">Add Mehndi Mirror-Work Pouch to wishlist</span>
+		</button>
+		<button class="card__quick" type="button" data-quick-view>
+			<svg class="icon icon-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>			<span>Quick view</span>
+			<span class="screen-reader-text">Mehndi Mirror-Work Pouch</span>
+		</button>
+	</div>
+	<div class="card__body">
+		<h3 class="card__title"><a href="/product/mehndi-mirror-pouch/">Mehndi Mirror-Work Pouch</a></h3>
+		<div class="price"><span class="price__current">$38</span></div>		<div class="rating" role="img" aria-label="Rated 4.9 out of 5 from 151 votes"><span class="rating__stars" style="--pct:98%" aria-hidden="true"></span><span class="rating__value" aria-hidden="true">4.9</span></div>	</div>
+</article>
+					</li>
+									<li class="carousel__slide">
+						<article class="card" data-product="{&quot;id&quot;:9006,&quot;title&quot;:&quot;Saffron Bloom Weekender&quot;,&quot;url&quot;:&quot;/product/saffron-bloom-weekender/&quot;,&quot;image&quot;:&quot;/assets/images/demo/weekender.svg&quot;,&quot;alt&quot;:&quot;Saffron Bloom Weekender&quot;,&quot;bg&quot;:&quot;#F5D0A4&quot;,&quot;gallery&quot;:[&quot;/assets/images/demo/weekender.svg&quot;,&quot;/assets/images/demo/weekender.svg&quot;,&quot;/assets/images/demo/weekender.svg&quot;,&quot;/assets/images/demo/weekender.svg&quot;],&quot;gbgs&quot;:[&quot;#F5D0A4&quot;,&quot;#FCEED3&quot;,&quot;#F5D0A4&quot;,&quot;#F7E3C4&quot;],&quot;price&quot;:&quot;&lt;div class=\&quot;price\&quot;&gt;&lt;span class=\&quot;price__sale\&quot;&gt;&lt;span class=\&quot;screen-reader-text\&quot;&gt;Sale price&lt;/span&gt;$158&lt;/span&gt;&lt;del class=\&quot;price__regular\&quot;&gt;&lt;span class=\&quot;screen-reader-text\&quot;&gt;Regular price&lt;/span&gt;$198&lt;/del&gt;&lt;/div&gt;&quot;,&quot;rating&quot;:&quot;&lt;div class=\&quot;rating\&quot; role=\&quot;img\&quot; aria-label=\&quot;Rated 4.9 out of 5 from 76 votes\&quot;&gt;&lt;span class=\&quot;rating__stars\&quot; style=\&quot;--pct:98%\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;/span&gt;&lt;span class=\&quot;rating__value\&quot; aria-hidden=\&quot;true\&quot;&gt;4.9 &lt;span class=\&quot;rating__count\&quot;&gt;· 76 votes&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&quot;,&quot;short&quot;:&quot;A generous carry-all for two days away, block-printed and lined in soft cotton.&quot;,&quot;sizes&quot;:[],&quot;cart&quot;:&quot;&quot;,&quot;type&quot;:&quot;simple&quot;,&quot;inStock&quot;:true}" data-id="9006">
+	<div class="card__media" style="--tint:#F5D0A4">
+		<a class="card__img-link" href="/product/saffron-bloom-weekender/" tabindex="-1" aria-hidden="true">
+			<img class="card__img" src="/assets/images/demo/weekender.svg" alt="" width="600" height="750" loading="lazy" decoding="async">
+							<span class="card__alt-tint" style="--tint2:#FCEED3"></span>
+					</a>
+		<div class="card__badges">
+							<span class="tag tag--sale">20% off</span>
+								</div>
+		<button class="card__wish wish-toggle" type="button" aria-pressed="false" data-id="9006">
+			<svg class="icon icon-heart" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.6 4.5 6.9 4.5c2 0 3.5 1.1 4.3 2.6.8-1.5 2.3-2.6 4.3-2.6 3.3 0 5.2 3.1 4.1 6.2C19.5 15.4 12 20 12 20Z"/></svg>			<span class="screen-reader-text">Add Saffron Bloom Weekender to wishlist</span>
+		</button>
+		<button class="card__quick" type="button" data-quick-view>
+			<svg class="icon icon-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>			<span>Quick view</span>
+			<span class="screen-reader-text">Saffron Bloom Weekender</span>
+		</button>
+	</div>
+	<div class="card__body">
+		<h3 class="card__title"><a href="/product/saffron-bloom-weekender/">Saffron Bloom Weekender</a></h3>
+		<div class="price"><span class="price__sale"><span class="screen-reader-text">Sale price</span>$158</span><del class="price__regular"><span class="screen-reader-text">Regular price</span>$198</del></div>		<div class="rating" role="img" aria-label="Rated 4.9 out of 5 from 76 votes"><span class="rating__stars" style="--pct:98%" aria-hidden="true"></span><span class="rating__value" aria-hidden="true">4.9</span></div>	</div>
+</article>
+					</li>
+									<li class="carousel__slide">
+						<article class="card" data-product="{&quot;id&quot;:9008,&quot;title&quot;:&quot;Nazar Evil Eye Beaded Bag&quot;,&quot;url&quot;:&quot;/product/evil-eye-beaded-bag/&quot;,&quot;image&quot;:&quot;/assets/images/demo/shoulder.svg&quot;,&quot;alt&quot;:&quot;Nazar Evil Eye Beaded Bag&quot;,&quot;bg&quot;:&quot;#C9D9EE&quot;,&quot;gallery&quot;:[&quot;/assets/images/demo/shoulder.svg&quot;,&quot;/assets/images/demo/shoulder.svg&quot;,&quot;/assets/images/demo/shoulder.svg&quot;,&quot;/assets/images/demo/shoulder.svg&quot;],&quot;gbgs&quot;:[&quot;#C9D9EE&quot;,&quot;#FCEED3&quot;,&quot;#C9D9EE&quot;,&quot;#F7E3C4&quot;],&quot;price&quot;:&quot;&lt;div class=\&quot;price\&quot;&gt;&lt;span class=\&quot;price__current\&quot;&gt;$112&lt;/span&gt;&lt;/div&gt;&quot;,&quot;rating&quot;:&quot;&lt;div class=\&quot;rating\&quot; role=\&quot;img\&quot; aria-label=\&quot;Rated 4.9 out of 5 from 333 votes\&quot;&gt;&lt;span class=\&quot;rating__stars\&quot; style=\&quot;--pct:98%\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;/span&gt;&lt;span class=\&quot;rating__value\&quot; aria-hidden=\&quot;true\&quot;&gt;4.9 &lt;span class=\&quot;rating__count\&quot;&gt;· 333 votes&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&quot;,&quot;short&quot;:&quot;A structured shoulder bag with hand-stamped motifs and tonal thread embroidery.&quot;,&quot;sizes&quot;:[],&quot;cart&quot;:&quot;&quot;,&quot;type&quot;:&quot;simple&quot;,&quot;inStock&quot;:true}" data-id="9008">
+	<div class="card__media" style="--tint:#C9D9EE">
+		<a class="card__img-link" href="/product/evil-eye-beaded-bag/" tabindex="-1" aria-hidden="true">
+			<img class="card__img" src="/assets/images/demo/shoulder.svg" alt="" width="600" height="750" loading="lazy" decoding="async">
+							<span class="card__alt-tint" style="--tint2:#FCEED3"></span>
+					</a>
+		<div class="card__badges">
+							<span class="tag">Bestseller</span>
+								</div>
+		<button class="card__wish wish-toggle" type="button" aria-pressed="false" data-id="9008">
+			<svg class="icon icon-heart" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.6 4.5 6.9 4.5c2 0 3.5 1.1 4.3 2.6.8-1.5 2.3-2.6 4.3-2.6 3.3 0 5.2 3.1 4.1 6.2C19.5 15.4 12 20 12 20Z"/></svg>			<span class="screen-reader-text">Add Nazar Evil Eye Beaded Bag to wishlist</span>
+		</button>
+		<button class="card__quick" type="button" data-quick-view>
+			<svg class="icon icon-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>			<span>Quick view</span>
+			<span class="screen-reader-text">Nazar Evil Eye Beaded Bag</span>
+		</button>
+	</div>
+	<div class="card__body">
+		<h3 class="card__title"><a href="/product/evil-eye-beaded-bag/">Nazar Evil Eye Beaded Bag</a></h3>
+		<div class="price"><span class="price__current">$112</span></div>		<div class="rating" role="img" aria-label="Rated 4.9 out of 5 from 333 votes"><span class="rating__stars" style="--pct:98%" aria-hidden="true"></span><span class="rating__value" aria-hidden="true">4.9</span></div>	</div>
+</article>
+					</li>
+									<li class="carousel__slide">
+						<article class="card" data-product="{&quot;id&quot;:9009,&quot;title&quot;:&quot;Jaguar Jacquard Tote&quot;,&quot;url&quot;:&quot;/product/jaguar-jacquard-tote/&quot;,&quot;image&quot;:&quot;/assets/images/demo/tote.svg&quot;,&quot;alt&quot;:&quot;Jaguar Jacquard Tote&quot;,&quot;bg&quot;:&quot;#E7D2B2&quot;,&quot;gallery&quot;:[&quot;/assets/images/demo/tote.svg&quot;,&quot;/assets/images/demo/tote.svg&quot;,&quot;/assets/images/demo/tote.svg&quot;,&quot;/assets/images/demo/tote.svg&quot;],&quot;gbgs&quot;:[&quot;#E7D2B2&quot;,&quot;#FCEED3&quot;,&quot;#E7D2B2&quot;,&quot;#F7E3C4&quot;],&quot;price&quot;:&quot;&lt;div class=\&quot;price\&quot;&gt;&lt;span class=\&quot;price__sale\&quot;&gt;&lt;span class=\&quot;screen-reader-text\&quot;&gt;Sale price&lt;/span&gt;$118&lt;/span&gt;&lt;del class=\&quot;price__regular\&quot;&gt;&lt;span class=\&quot;screen-reader-text\&quot;&gt;Regular price&lt;/span&gt;$148&lt;/del&gt;&lt;/div&gt;&quot;,&quot;rating&quot;:&quot;&lt;div class=\&quot;rating\&quot; role=\&quot;img\&quot; aria-label=\&quot;Rated 4.8 out of 5 from 188 votes\&quot;&gt;&lt;span class=\&quot;rating__stars\&quot; style=\&quot;--pct:96%\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;/span&gt;&lt;span class=\&quot;rating__value\&quot; aria-hidden=\&quot;true\&quot;&gt;4.8 &lt;span class=\&quot;rating__count\&quot;&gt;· 188 votes&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&quot;,&quot;short&quot;:&quot;A roomy everyday tote, hand-embroidered in metallic zardozi thread on cotton canvas.&quot;,&quot;sizes&quot;:[],&quot;cart&quot;:&quot;&quot;,&quot;type&quot;:&quot;simple&quot;,&quot;inStock&quot;:true}" data-id="9009">
+	<div class="card__media" style="--tint:#E7D2B2">
+		<a class="card__img-link" href="/product/jaguar-jacquard-tote/" tabindex="-1" aria-hidden="true">
+			<img class="card__img" src="/assets/images/demo/tote.svg" alt="" width="600" height="750" loading="lazy" decoding="async">
+							<span class="card__alt-tint" style="--tint2:#FCEED3"></span>
+					</a>
+		<div class="card__badges">
+							<span class="tag tag--sale">20% off</span>
+								</div>
+		<button class="card__wish wish-toggle" type="button" aria-pressed="false" data-id="9009">
+			<svg class="icon icon-heart" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.6 4.5 6.9 4.5c2 0 3.5 1.1 4.3 2.6.8-1.5 2.3-2.6 4.3-2.6 3.3 0 5.2 3.1 4.1 6.2C19.5 15.4 12 20 12 20Z"/></svg>			<span class="screen-reader-text">Add Jaguar Jacquard Tote to wishlist</span>
+		</button>
+		<button class="card__quick" type="button" data-quick-view>
+			<svg class="icon icon-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>			<span>Quick view</span>
+			<span class="screen-reader-text">Jaguar Jacquard Tote</span>
+		</button>
+	</div>
+	<div class="card__body">
+		<h3 class="card__title"><a href="/product/jaguar-jacquard-tote/">Jaguar Jacquard Tote</a></h3>
+		<div class="price"><span class="price__sale"><span class="screen-reader-text">Sale price</span>$118</span><del class="price__regular"><span class="screen-reader-text">Regular price</span>$148</del></div>		<div class="rating" role="img" aria-label="Rated 4.8 out of 5 from 188 votes"><span class="rating__stars" style="--pct:96%" aria-hidden="true"></span><span class="rating__value" aria-hidden="true">4.8</span></div>	</div>
+</article>
+					</li>
+									<li class="carousel__slide">
+						<article class="card" data-product="{&quot;id&quot;:9010,&quot;title&quot;:&quot;Daphne Raffia Bucket Bag&quot;,&quot;url&quot;:&quot;/product/daphne-raffia-bucket/&quot;,&quot;image&quot;:&quot;/assets/images/demo/beach.svg&quot;,&quot;alt&quot;:&quot;Daphne Raffia Bucket Bag&quot;,&quot;bg&quot;:&quot;#EADCC0&quot;,&quot;gallery&quot;:[&quot;/assets/images/demo/beach.svg&quot;,&quot;/assets/images/demo/beach.svg&quot;,&quot;/assets/images/demo/beach.svg&quot;,&quot;/assets/images/demo/beach.svg&quot;],&quot;gbgs&quot;:[&quot;#EADCC0&quot;,&quot;#FCEED3&quot;,&quot;#EADCC0&quot;,&quot;#F7E3C4&quot;],&quot;price&quot;:&quot;&lt;div class=\&quot;price\&quot;&gt;&lt;span class=\&quot;price__current\&quot;&gt;$86&lt;/span&gt;&lt;/div&gt;&quot;,&quot;rating&quot;:&quot;&lt;div class=\&quot;rating\&quot; role=\&quot;img\&quot; aria-label=\&quot;Rated 4.8 out of 5 from 64 votes\&quot;&gt;&lt;span class=\&quot;rating__stars\&quot; style=\&quot;--pct:96%\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;/span&gt;&lt;span class=\&quot;rating__value\&quot; aria-hidden=\&quot;true\&quot;&gt;4.8 &lt;span class=\&quot;rating__count\&quot;&gt;· 64 votes&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&quot;,&quot;short&quot;:&quot;Hand-woven raffia with cotton tassels, sized for towel, book and sunscreen.&quot;,&quot;sizes&quot;:[],&quot;cart&quot;:&quot;&quot;,&quot;type&quot;:&quot;simple&quot;,&quot;inStock&quot;:true}" data-id="9010">
+	<div class="card__media" style="--tint:#EADCC0">
+		<a class="card__img-link" href="/product/daphne-raffia-bucket/" tabindex="-1" aria-hidden="true">
+			<img class="card__img" src="/assets/images/demo/beach.svg" alt="" width="600" height="750" loading="lazy" decoding="async">
+							<span class="card__alt-tint" style="--tint2:#FCEED3"></span>
+					</a>
+		<div class="card__badges">
+								</div>
+		<button class="card__wish wish-toggle" type="button" aria-pressed="false" data-id="9010">
+			<svg class="icon icon-heart" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.6 4.5 6.9 4.5c2 0 3.5 1.1 4.3 2.6.8-1.5 2.3-2.6 4.3-2.6 3.3 0 5.2 3.1 4.1 6.2C19.5 15.4 12 20 12 20Z"/></svg>			<span class="screen-reader-text">Add Daphne Raffia Bucket Bag to wishlist</span>
+		</button>
+		<button class="card__quick" type="button" data-quick-view>
+			<svg class="icon icon-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>			<span>Quick view</span>
+			<span class="screen-reader-text">Daphne Raffia Bucket Bag</span>
+		</button>
+	</div>
+	<div class="card__body">
+		<h3 class="card__title"><a href="/product/daphne-raffia-bucket/">Daphne Raffia Bucket Bag</a></h3>
+		<div class="price"><span class="price__current">$86</span></div>		<div class="rating" role="img" aria-label="Rated 4.8 out of 5 from 64 votes"><span class="rating__stars" style="--pct:96%" aria-hidden="true"></span><span class="rating__value" aria-hidden="true">4.8</span></div>	</div>
+</article>
+					</li>
+							</ul>
+			<button class="carousel__arrow carousel__arrow--next" type="button" data-next>
+				<svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg><span class="screen-reader-text">Next products</span>
+			</button>
+			<div class="carousel__dots" data-dots></div>
+		</div>
+	</div>
+</section>
+<section class="section recently-viewed" data-recently-viewed data-exclude="9007" aria-labelledby="recent-title" hidden>
+	<div class="container">
+			<div class="section-head">
+		<div class="section-head__text">
+						<h2 class="section-title" id="recent-title">Recently viewed</h2>
+			<span class="flourish section-head__flourish" aria-hidden="true"><svg viewBox="0 0 240 14" preserveAspectRatio="none"><path d="M0 7 H96 Q104 3 108 7" fill="none" stroke="currentColor" stroke-width="1"/><path d="M240 7 H144 Q136 11 132 7" fill="none" stroke="currentColor" stroke-width="1"/><path d="M120 1 126 7 120 13 114 7Z" fill="currentColor"/><circle cx="108.5" cy="7" r="1.6" fill="currentColor"/><circle cx="131.5" cy="7" r="1.6" fill="currentColor"/></svg></span>		</div>
+			</div>
+			<div class="carousel" data-carousel>
+			<button class="carousel__arrow carousel__arrow--prev" type="button" data-prev disabled><svg class="icon icon-left" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg><span class="screen-reader-text">Previous products</span></button>
+			<ul class="carousel__track" role="list" tabindex="0" aria-label="Recently viewed"></ul>
+			<button class="carousel__arrow carousel__arrow--next" type="button" data-next><svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg><span class="screen-reader-text">Next products</span></button>
+			<div class="carousel__dots" data-dots></div>
+		</div>
+	</div>
+</section>
+</div>
+</main>
+
+<footer class="site-footer">
+	<section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+		<div class="newsletter__inner container">
+			<div class="newsletter__copy">
+				<p class="eyebrow">Join the tribe</p>
+				<h2 class="newsletter__title" id="newsletter-title">Stories, new arrivals and first dibs on sales.</h2>
+			</div>
+			<form class="newsletter__form" method="post" action="#">
+				<input type="hidden" name="action" value="adiva_newsletter">
+				<input type="hidden" name="_wpnonce" value="preview">				<label class="screen-reader-text" for="nl-email">Email address</label>
+				<input id="nl-email" type="email" name="email" required autocomplete="email" placeholder="Your email address">
+				<input class="hp-field" type="text" name="adiva_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+				<button class="button" type="submit">Subscribe</button>
+							</form>
+		</div>
+	</section>
+
+	<div class="site-footer__main container">
+		<div class="footer-brand">
+			<a class="wordmark wordmark--footer" href="/">
+				<span class="wordmark__name"><span class="wordmark__a">A</span>Diva</span>
+				<span class="wordmark__tag">Made in India</span>
+			</a>
+			<p class="footer-brand__text">Handcrafted bags, clothing and accessories for the free-spirited woman. Handmade, sustainably made, cruelty free and fair trade.</p>
+					</div>
+			<div class="footer-col">
+		<h2 class="footer-col__title" id="fcol-footer-collections">Top Collections</h2>
+		<nav aria-labelledby="fcol-footer-collections"><ul class="footer-col__list"><li><a href="/product-category/floral-print/">Floral Collection</a></li><li><a href="/product-category/evil-eye-collection/">Evil Eye Collection</a></li><li><a href="/product-category/jaguar-collection/">Jaguar Collection</a></li><li><a href="/product-category/animal-print/">Leopard Bags</a></li></ul></nav>	</div>
+		<div class="footer-col">
+		<h2 class="footer-col__title" id="fcol-footer-company">Company</h2>
+		<nav aria-labelledby="fcol-footer-company"><ul class="footer-col__list"><li><a href="/about-us/">About Us</a></li><li><a href="/brand-ambassador/">Brand Ambassador</a></li><li><a href="/careers/">Careers</a></li><li><a href="/accessibility-statement/">Accessibility Statement</a></li><li><a href="/data-privacy-opt-out/">Do Not Sell or Share My Personal Information</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/wholesale/">Wholesale</a></li><li><a href="/corporate-gifting/">Corporate Gifting</a></li></ul></nav>	</div>
+		<div class="footer-col">
+		<h2 class="footer-col__title" id="fcol-footer-help">Get Help</h2>
+		<nav aria-labelledby="fcol-footer-help"><ul class="footer-col__list"><li><a href="/faq/">FAQ</a></li><li><a href="/contact-us/">Contact Us</a></li><li><a href="/return-policy/">Start a Return or Exchange</a></li><li><a href="/return-policy/">Return Policy</a></li><li><a href="/shipping-info/">Shipping Info</a></li></ul></nav>	</div>
+		</div>
+
+	<div class="site-footer__legal">
+		<div class="container site-footer__legal-inner">
+			<p>&copy; 2026 ADiva. Made with love in India.</p>
+			<p class="secure"><svg class="icon icon-lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Guaranteed secure checkout</p>
+			<ul class="payments" aria-label="Accepted payment methods">
+									<li>Visa</li>
+									<li>Mastercard</li>
+									<li>Amex</li>
+									<li>PayPal</li>
+									<li>Apple Pay</li>
+									<li>UPI</li>
+							</ul>
+		</div>
+	</div>
+</footer>
+
+<div class="scrim" data-scrim hidden></div>
+
+<aside class="drawer drawer--left" id="mobile-drawer" aria-label="Menu" role="dialog" aria-modal="true" hidden>
+	<div class="drawer__head">
+		<span class="drawer__title">Menu</span>
+		<button class="icon-btn" type="button" data-close><svg class="icon icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="screen-reader-text">Close menu</span></button>
+	</div>
+	<div class="drawer__body">
+			<nav class="mobile-nav" aria-label="Mobile">
+		<ul class="mobile-nav__list">
+							<li class="mobile-nav__item ">
+											<button class="mobile-nav__toggle" type="button" aria-expanded="false" aria-controls="m-sub-0">
+							<span>New In</span>
+							<svg class="icon icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>						</button>
+						<ul class="mobile-nav__sub" id="m-sub-0" hidden>
+															<li><a href="/product-category/fall/">Fall ’26</a></li>
+															<li><a href="/product-category/spring-summer/">Spring/Summer ’26</a></li>
+															<li><a href="/product-category/vacation-shop/">The Vacation Shop</a></li>
+															<li><a href="/product-category/getaway-edit/">The Getaway Edit</a></li>
+															<li><a href="/product-category/new/">New Arrivals</a></li>
+													</ul>
+									</li>
+							<li class="mobile-nav__item ">
+											<button class="mobile-nav__toggle" type="button" aria-expanded="false" aria-controls="m-sub-1">
+							<span>Best Sellers</span>
+							<svg class="icon icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>						</button>
+						<ul class="mobile-nav__sub" id="m-sub-1" hidden>
+															<li><a href="/product-category/best-sellers/">Best Sellers</a></li>
+															<li><a href="/product-category/mahjong-collection/">Mahjong Collection</a></li>
+															<li><a href="/product-category/make-lemonade-collection/">Make Lemonade Collection</a></li>
+															<li><a href="/product-category/evil-eye-collection/">Evil Eye Collection</a></li>
+															<li><a href="/product-category/jaguar-collection/">Jaguar Collection</a></li>
+															<li><a href="/product-category/animal-print/">Animal Print</a></li>
+													</ul>
+									</li>
+							<li class="mobile-nav__item ">
+											<button class="mobile-nav__toggle" type="button" aria-expanded="false" aria-controls="m-sub-2">
+							<span>Handbags</span>
+							<svg class="icon icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>						</button>
+						<ul class="mobile-nav__sub" id="m-sub-2" hidden>
+															<li><a href="/product-category/handbags/">All Bags</a></li>
+															<li><a href="/product-category/beach-bags/">Beach Bags</a></li>
+															<li><a href="/product-category/totes/">Totes</a></li>
+															<li><a href="/product-category/weekenders/">Weekenders</a></li>
+															<li><a href="/product-category/medium-bags/">Medium Bags</a></li>
+															<li><a href="/product-category/shoulder-bags/">Shoulder Bags</a></li>
+															<li><a href="/product-category/clutches/">Clutches</a></li>
+															<li><a href="/product-category/pouches/">Make Up &amp; Small Pouches</a></li>
+															<li><a href="/product-category/daphne-bag-collection/">The Daphne Bag Collection</a></li>
+															<li><a href="/product-category/raffia-collection/">The Raffia Collection</a></li>
+															<li><a href="/product-category/sienna-bag-collection/">The Sienna Bag Collection</a></li>
+															<li><a href="/product-category/special-occasion/">Special Occasion</a></li>
+													</ul>
+									</li>
+							<li class="mobile-nav__item ">
+											<button class="mobile-nav__toggle" type="button" aria-expanded="false" aria-controls="m-sub-3">
+							<span>Clothing</span>
+							<svg class="icon icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>						</button>
+						<ul class="mobile-nav__sub" id="m-sub-3" hidden>
+															<li><a href="/product-category/clothing/">All Clothing</a></li>
+															<li><a href="/product-category/dresses/">Dresses</a></li>
+															<li><a href="/product-category/tops/">Tops</a></li>
+															<li><a href="/product-category/bottoms/">Bottoms</a></li>
+															<li><a href="/product-category/cover-ups/">Cover Ups</a></li>
+															<li><a href="/product-category/jumpsuits/">Jumpsuits</a></li>
+															<li><a href="/product-category/outerwear/">Outerwear</a></li>
+															<li><a href="/product-category/co-ord-sets/">Co-ord Sets</a></li>
+															<li><a href="/product-category/floral-print/">Floral Print</a></li>
+															<li><a href="/product-category/animal-print/">Animal Print</a></li>
+															<li><a href="/product-category/solids/">Solids</a></li>
+															<li><a href="/product-category/special-occasion/">Special Occasion</a></li>
+															<li><a href="/product-category/sale/">Final Sale</a></li>
+															<li><a href="/product-category/atelier/">ADiva Atelier</a></li>
+													</ul>
+									</li>
+							<li class="mobile-nav__item ">
+											<button class="mobile-nav__toggle" type="button" aria-expanded="false" aria-controls="m-sub-4">
+							<span>Accessories</span>
+							<svg class="icon icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>						</button>
+						<ul class="mobile-nav__sub" id="m-sub-4" hidden>
+															<li><a href="/product-category/accessories/">All Accessories</a></li>
+															<li><a href="/product-category/jewelry/">Jewelry</a></li>
+															<li><a href="/product-category/sandals/">Sandals</a></li>
+															<li><a href="/product-category/bag-straps/">Bag Straps</a></li>
+															<li><a href="/product-category/tassels/">Tassels</a></li>
+															<li><a href="/product-category/bag-charms/">Bag Charms</a></li>
+													</ul>
+									</li>
+							<li class="mobile-nav__item ">
+											<button class="mobile-nav__toggle" type="button" aria-expanded="false" aria-controls="m-sub-5">
+							<span>Gift Guide</span>
+							<svg class="icon icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>						</button>
+						<ul class="mobile-nav__sub" id="m-sub-5" hidden>
+															<li><a href="/gift-guide/">The Gift Guide</a></li>
+															<li><a href="/product-category/gifts-for-her/">Gifts for Her</a></li>
+															<li><a href="/product-category/gifts-for-mom/">Gifts for Mom</a></li>
+															<li><a href="/product-category/gifts-for-the-traveler/">Gifts for the Traveler</a></li>
+															<li><a href="/product-category/gifts-under-100/">Gifts Under $100</a></li>
+															<li><a href="/product-category/gifts-under-150/">Gifts Under $150</a></li>
+															<li><a href="/product-category/gifts-under-200/">Gifts Under $200</a></li>
+															<li><a href="/product-category/luxury-gifts/">Luxury Gifts</a></li>
+															<li><a href="/product-category/holiday/">Holiday</a></li>
+															<li><a href="/product-category/beaded-coin-pouches/">Beaded Coin Pouches</a></li>
+															<li><a href="/product-category/statement-clutches/">Statement Clutches</a></li>
+															<li><a href="/product-category/bestselling-gifts/">Bestselling Gifts</a></li>
+															<li><a href="/product-category/gift-cards/">Gift Cards</a></li>
+													</ul>
+									</li>
+							<li class="mobile-nav__item is-sale">
+											<a class="mobile-nav__link" href="/product-category/sale/">Sale</a>
+									</li>
+							<li class="mobile-nav__item ">
+											<button class="mobile-nav__toggle" type="button" aria-expanded="false" aria-controls="m-sub-7">
+							<span>About Us</span>
+							<svg class="icon icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>						</button>
+						<ul class="mobile-nav__sub" id="m-sub-7" hidden>
+															<li><a href="/about-us/">About Us</a></li>
+															<li><a href="/our-story/">Our Story</a></li>
+															<li><a href="/sustainability/">Sustainability</a></li>
+															<li><a href="/behind-the-product/">Behind the Product</a></li>
+													</ul>
+									</li>
+					</ul>
+	</nav>
+			<div class="mobile-utility">
+			<a href="/my-account/"><svg class="icon icon-user" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.6-4 4.5-6 8-6s6.4 2 8 6"/></svg> Account / Login</a>
+			<a href="/wishlist/"><svg class="icon icon-heart" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.6 4.5 6.9 4.5c2 0 3.5 1.1 4.3 2.6.8-1.5 2.3-2.6 4.3-2.6 3.3 0 5.2 3.1 4.1 6.2C19.5 15.4 12 20 12 20Z"/></svg> Wishlist</a>
+		</div>
+	</div>
+</aside>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search" hidden>
+	<div class="search-overlay__inner container">
+		<form role="search" method="get" class="search-form" action="/search/">
+	<label class="screen-reader-text" for="search-1">Search for:</label>
+	<svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>	<input type="search" id="search-1" class="search-form__input" placeholder="Search bags, dresses, jewelry…" value="" name="s" autocomplete="off">
+			<input type="hidden" name="post_type" value="product">
+		<button type="submit" class="button search-form__submit">Search</button>
+</form>
+		<button class="icon-btn" type="button" data-close><svg class="icon icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="screen-reader-text">Close search</span></button>
+	</div>
+	<div class="search-overlay__suggest container">
+		<span>Popular:</span>
+					<a href="/search/?s=clutch&amp;post_type=product">Clutches</a>
+					<a href="/search/?s=tote&amp;post_type=product">Totes</a>
+					<a href="/search/?s=dress&amp;post_type=product">Dresses</a>
+					<a href="/search/?s=evil+eye&amp;post_type=product">Evil Eye</a>
+			</div>
+</div>
+
+<aside class="drawer drawer--right" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping bag" hidden>
+	<div class="drawer__head">
+		<span class="drawer__title">Your bag</span>
+		<button class="icon-btn" type="button" data-close><svg class="icon icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="screen-reader-text">Close bag</span></button>
+	</div>
+	<div class="drawer__body">
+					<div class="cart-empty-state">
+				<svg class="icon icon-bag" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>				<p>Your bag is empty.</p>
+				<a class="button" href="/shop/">Start shopping</a>
+			</div>
+							<p class="drawer__note"><svg class="icon icon-truck" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg> Free shipping on orders over $75</p>
+			</div>
+</aside>
+
+<div class="modal" id="quick-view" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+	<div class="modal__panel">
+		<button class="icon-btn modal__close" type="button" data-close><svg class="icon icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="screen-reader-text">Close quick view</span></button>
+		<div class="qv">
+			<div class="qv__media"><img class="qv__img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="600" height="750"></div>
+			<div class="qv__info">
+				<h2 class="qv__title" id="qv-title"></h2>
+				<div class="qv__rating"></div>
+				<div class="qv__price"></div>
+				<p class="qv__short"></p>
+				<div class="qv__sizes" hidden><p class="label">Size</p><div class="swatches" role="radiogroup" aria-label="Size"></div></div>
+				<div class="qv__actions">
+					<button class="button qv__add" type="button">Add to bag</button>
+					<button class="icon-btn icon-btn--outline wish-toggle qv__wish" type="button" aria-pressed="false"><svg class="icon icon-heart" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.6 4.5 6.9 4.5c2 0 3.5 1.1 4.3 2.6.8-1.5 2.3-2.6 4.3-2.6 3.3 0 5.2 3.1 4.1 6.2C19.5 15.4 12 20 12 20Z"/></svg><span class="screen-reader-text">Add to wishlist</span></button>
+				</div>
+				<a class="link-arrow qv__link" href="#">View full details <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+				<p class="qv__status" role="status"></p>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+
+<script>var ADIVA = {"wcAjax":"","cartUrl":"/cart/","checkoutUrl":"/checkout/","wishlistUrl":"/wishlist/","demo":true,"i18n":{"added":"Added to your bag","addToBag":"Add to bag","chooseOption":"Choose options","viewDetails":"View full details","wishAdd":"Add to wishlist","wishRemove":"Remove from wishlist","wishEmpty":"Your wishlist is empty — tap the heart on anything you love.","loading":"Loading…","loadMore":"Load more","error":"Something went wrong. Please try again.","outOfStock":"Sold out","slide":"Go to slide %d"}};</script>
+<script defer src="/static-demo/static-demo.js"></script>
+<script defer src="/assets/js/main.js?ver=1.0.0"></script>
+</body>
+</html>
