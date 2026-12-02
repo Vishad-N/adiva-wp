@@ -148,5 +148,5 @@ add_action( 'pre_get_posts', 'adiva_product_search' );
  * Wrap cart/checkout/account pages in our container.
  */
 function adiva_is_wc_utility_page(): bool {
-	return is_cart() || is_checkout() || is_account_page();
+	return adiva_wc_active() && ( is_cart() || is_checkout() || is_account_page() );
 }
