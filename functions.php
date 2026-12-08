@@ -24,6 +24,7 @@ $adiva_includes = array(
 	'inc/woocommerce.php',    // WooCommerce integration (only when active).
 	'inc/newsletter.php',     // Footer newsletter capture.
 	'inc/setup-content.php',  // Starter page copy used by the setup tool.
+	'inc/listing.php',        // Product-listing helpers for the store team.
 	'inc/admin-setup.php',    // Appearance → ADiva Setup one-click tool.
 );
 

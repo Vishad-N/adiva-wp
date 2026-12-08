@@ -42,10 +42,13 @@ function adiva_setup_screen(): void {
 			<input type="hidden" name="action" value="adiva_setup">
 			<p><label><input type="checkbox" name="steps[]" value="pages" checked> <?php esc_html_e( 'Create starter pages (About, Our Story, Sustainability, policies, Wishlist…)', 'adiva' ); ?></label></p>
 			<p><label><input type="checkbox" name="steps[]" value="cats" checked> <?php esc_html_e( 'Create product categories from the menu hierarchy', 'adiva' ); ?></label></p>
+			<p><label><input type="checkbox" name="steps[]" value="sizes" checked> <?php esc_html_e( 'Create the Size attribute (XS–XL, S/M, L/XL, One size) for clothing', 'adiva' ); ?></label></p>
 			<p><label><input type="checkbox" name="steps[]" value="menus" checked> <?php esc_html_e( 'Build Primary + footer menus and assign them', 'adiva' ); ?></label></p>
 			<p><label><input type="checkbox" name="steps[]" value="home" checked> <?php esc_html_e( 'Create a “Home” page and set it as the front page', 'adiva' ); ?></label></p>
 			<?php submit_button( __( 'Run setup', 'adiva' ) ); ?>
 		</form>
+
+		<?php adiva_listing_panel(); ?>
 
 		<h2><?php esc_html_e( 'Newsletter sign-ups', 'adiva' ); ?></h2>
 		<p>
@@ -109,6 +112,14 @@ function adiva_setup_run(): void {
 		}
 		/* translators: %d: count */
 		$log[] = sprintf( __( '%d product categories created.', 'adiva' ), $n );
+	}
+
+	if ( in_array( 'sizes', $steps, true ) ) {
+		$n = adiva_ensure_size_attribute();
+		if ( $n >= 0 ) {
+			/* translators: %d: count */
+			$log[] = sprintf( __( 'Size attribute ready (%d values added).', 'adiva' ), $n );
+		}
 	}
 
 	if ( in_array( 'menus', $steps, true ) ) {

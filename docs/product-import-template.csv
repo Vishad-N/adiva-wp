@@ -1,0 +1,6 @@
+Type,SKU,Name,Published,Is featured?,Visibility in catalog,Short description,Description,In stock?,Stock,Sale price,Regular price,Categories,Images,Parent,Attribute 1 name,Attribute 1 value(s),Attribute 1 visible,Attribute 1 global
+simple,ADV-BAG-001,Example Embroidered Tote,0,1,visible,"Hand-embroidered cotton tote, roomy enough for a weekend.","<p>Write the full story here: who made it, how, materials and care.</p><p>Size: 40 x 32 x 12 cm.</p>",1,12,98,128,"Handbags, Handbags > Totes, New In",,,,,,
+variable,ADV-DRS-001,Example Hand-Block Maxi Dress,0,0,visible,Breezy cotton maxi in a hand-block print.,<p>Full description goes here.</p>,1,,,,"Clothing, Clothing > Dresses",,,Size,"S, M, L",1,1
+variation,ADV-DRS-001-S,,0,0,visible,,,1,4,,148,,,ADV-DRS-001,Size,S,,1
+variation,ADV-DRS-001-M,,0,0,visible,,,1,6,,148,,,ADV-DRS-001,Size,M,,1
+variation,ADV-DRS-001-L,,0,0,visible,,,1,3,,148,,,ADV-DRS-001,Size,L,,1

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADiva Listing Guide</title>
+<meta name="claude:search" content="A how-to guide for the ADiva store team on listing products in WordPress and WooCommerce. It shows a product card with markers linking each part to the editor field that fills it, then steps for adding one product, sized clothing, bulk CSV import and a pre-publish checklist. Warm white page with burgundy type and red accents; a staff handbook or onboarding sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a staff handbook page, calm and exact
+   IDEA the shop's own price ticket and card, annotated like a printed shop manual
+   PICTURE a large ADiva product card with markers tied to the editor fields that fill it
+   COLOUR warm white ground, burgundy ink, ADiva red for markers, gold rules
+   TYPE Cormorant Garamond (the brand's headings) + Montserrat
+   LAYOUT laptop: title and summary above, card left with field key right; phone: title, card, key, steps */
+:root{color-scheme:light dark;--bg:light-dark(#FCFBF8,#1B1013);--panel:light-dark(#FFFFFF,#251619);--well:light-dark(#F0EBE3,#2E1D21);--ink:light-dark(#2C151B,#F6EEE9);--muted:light-dark(#6E5458,#C9B6B1);--red:light-dark(#C4000A,#FF6B6F);--redfill:light-dark(#E00008,#E8343A);--gold:light-dark(#C9A66B,#B89359);--line:light-dark(rgba(44,21,27,.14),rgba(246,238,233,.16));--tint:light-dark(#F6D9A8,#5A3F22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,52px);text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+h3{font-size:22px;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:var(--red)}
+.wrap{max-width:1140px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px)}
+.top{padding-block:clamp(32px,5vw,64px) 8px}
+.lead{font-size:17px;color:var(--muted);max-width:62ch;margin-top:14px}
+.nav{display:flex;gap:8px 22px;overflow-x:auto;padding:14px 0;border-block:1px solid var(--line);margin-top:24px;font-size:14px;font-weight:500}
+.nav a{flex:none;color:var(--ink);text-decoration:none}
+.nav a:hover{color:var(--red)}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:5}}
+.map{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+@media(min-width:760px){.map{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;max-width:420px;margin-inline:auto;width:100%}
+.media{position:relative;aspect-ratio:4/5;border-radius:8px;background:var(--tint);overflow:hidden}
+.media svg{position:absolute;inset:12% 14% 8%;width:72%;height:80%}
+.tag{position:absolute;top:12px;left:12px;background:var(--redfill);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:3px}
+.tag2{left:auto;right:12px;background:var(--ink);color:var(--bg)}
+.hover{position:absolute;right:12px;bottom:12px;background:var(--panel);color:var(--ink);font-size:12px;font-weight:500;padding:6px 10px;border-radius:999px;border:1px solid var(--line)}
+.name{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:600;margin:14px 0 2px}
+.price{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.price b{color:var(--red);font-size:17px;white-space:nowrap}
+.price s{color:var(--muted);white-space:nowrap}
+.short{color:var(--muted);font-size:14px;margin:8px 0 0}
+.cats{font-size:12px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.m{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--redfill);color:#fff;font:600 12px/1 Montserrat,sans-serif;flex:none;vertical-align:middle}
+.on{position:absolute;z-index:2}
+.key{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.key li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.key b{display:block}
+.key span{color:var(--muted);font-size:15px}
+.path{font-weight:600;white-space:nowrap}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px 16px 56px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:15px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-weight:600;font-size:13px;color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
+.note{background:var(--well);border-left:3px solid var(--gold);padding:12px 16px;border-radius:4px;font-size:15px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+code{font:13px/1.5 ui-monospace,Consolas,monospace;background:var(--well);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.check{list-style:none;padding:0;margin:0;columns:2 280px;column-gap:40px}
+.check li{break-inside:avoid;padding:6px 0 6px 30px;position:relative}
+.check li::before{content:"";position:absolute;left:2px;top:10px;width:16px;height:16px;border:1.5px solid var(--gold);border-radius:3px}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-block:24px 40px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <h1>Listing a product on ADiva</h1>
+  <p class="lead">Every product is added in WordPress under <span class="path">Products → Add New Product</span>. Fill the six fields marked below and the storefront builds the card, the product page and the menus for you.</p>
+  <nav class="nav" aria-label="Sections">
+    <a href="#card">What each field does</a>
+    <a href="#access">Get access</a>
+    <a href="#one">Add one product</a>
+    <a href="#sizes">Sizes</a>
+    <a href="#bulk">Many at once</a>
+    <a href="#check">Before publishing</a>
+  </nav>
+</header>
+
+<section class="wrap band" id="card">
+  <div class="map">
+    <figure class="card" style="margin:0" aria-label="Example ADiva product card with markers">
+      <div class="media">
+        <span class="tag">23% off</span>
+        <span class="tag tag2">Bestseller</span>
+        <span class="m on" style="left:44%;top:40%">a</span>
+        <span class="m on" style="left:18px;top:44px">c</span>
+        <span class="m on" style="right:18px;top:44px">d</span>
+        <span class="hover"><span class="m" style="width:18px;height:18px;font-size:11px">b</span> 2nd image on hover</span>
+        <svg viewBox="0 0 200 220" aria-hidden="true">
+          <path d="M62 70 C62 22 138 22 138 70" fill="none" stroke="#7a3b1f" stroke-width="9" stroke-linecap="round"/>
+          <path d="M34 70 H166 L178 206 H22 Z" fill="#D9A035"/>
+          <path d="M166 70 L178 206 H150 L156 70 Z" fill="#B9822A"/>
+          <path d="M34 70 H166 L168 92 H32 Z" fill="#C2862C"/>
+          <line x1="40" y1="96" x2="160" y2="96" stroke="#fff6e3" stroke-width="2" stroke-dasharray="5 5"/>
+          <circle cx="100" cy="145" r="24" fill="#7a1f2b"/><circle cx="100" cy="145" r="11" fill="#E00008"/><circle cx="100" cy="145" r="4" fill="#fff2d9"/>
+          <g fill="#fff2d9"><circle cx="56" cy="186" r="3.5"/><circle cx="80" cy="186" r="3.5"/><circle cx="120" cy="186" r="3.5"/><circle cx="144" cy="186" r="3.5"/></g>
+        </svg>
+      </div>
+      <div class="name">Marigold Zardozi Tote <span class="m">e</span></div>
+      <div class="price"><b>$98.00</b><s>$128.00</s><span class="m">c</span></div>
+      <p class="short">Hand-embroidered cotton tote, roomy enough for a weekend. <span class="m">f</span></p>
+      <div class="cats">Shows under Handbags and Totes in the menu <span class="m">g</span></div>
+      <figcaption class="cats" style="border:0;padding-top:4px">Example card. The short description shows in Quick View and on the product page.</figcaption>
+    </figure>
+
+    <div>
+      <h2>What each field does</h2>
+      <ul class="key">
+        <li><span class="m">a</span><div><b>Product image</b><span>Right-hand column, “Set product image”. Portrait 4:5, at least 1200 × 1500 px, plain light background. The card crops to this shape.</span></div></li>
+        <li><span class="m">b</span><div><b>Product gallery</b><span>“Add product gallery images”. The first gallery image appears when a shopper hovers the card; all of them show on the product page.</span></div></li>
+        <li><span class="m">c</span><div><b>Regular and sale price</b><span>Product data → General. A sale price strikes through the old one and adds the “% off” badge automatically.</span></div></li>
+        <li><span class="m">d</span><div><b>Featured</b><span>Publish box → Catalog visibility → “This is a featured product”, or the star in the product list. Shows “Bestseller”. Products under 30 days old show “New” on their own.</span></div></li>
+        <li><span class="m">e</span><div><b>Product name</b><span>The title at the top. Use the house style: a name, then what it is (“Marigold Zardozi Tote”).</span></div></li>
+        <li><span class="m">f</span><div><b>Short description</b><span>The “Product short description” box under the main editor. One or two sentences. The long description above it is the full story.</span></div></li>
+        <li><span class="m">g</span><div><b>Categories</b><span>Right-hand column. Tick the parent and the child (Handbags and Totes) so the product appears in both menus.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band" id="access">
+  <div class="two">
+    <div>
+      <h2>Get access</h2>
+      <p>The site owner adds each teammate under <span class="path">Users → Add New User</span> with the role <b>Shop manager</b>. Shop managers can add and edit products and handle orders, but cannot change the theme, plugins or other users.</p>
+      <p>Everyone signs in with their own account, so the product history shows who changed what.</p>
+    </div>
+    <div>
+      <h2>One-time setup</h2>
+      <p>Done once by the site owner, under <span class="path">Appearance → ADiva Setup</span>: <b>Run setup</b> creates the categories, menus and the <b>Size</b> attribute used below.</p>
+      <p class="note">The shop shows demo products until the first real product is published. They disappear on their own.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band" id="one">
+  <h2>Add one product</h2>
+  <ol class="steps">
+    <li>Go to <span class="path">Products → Add New Product</span> and type the product name.</li>
+    <li>Write the full description in the main box, then one or two sentences in <b>Product short description</b> further down.</li>
+    <li>In <b>Product data</b>, keep “Simple product”. Under <b>General</b>, enter the regular price, and a sale price only if it is on sale.</li>
+    <li>Under <b>Inventory</b>, add a SKU and tick <b>Track stock quantity</b>, then enter how many you have. At zero, the card shows “Sold out”.</li>
+    <li>In the right-hand column, tick the categories, set the product image and add gallery images.</li>
+    <li>Click <b>Save Draft</b>, then <b>Preview</b> to see the real product page. When it looks right, click <b>Publish</b>.</li>
+  </ol>
+  <p class="note" style="margin-top:16px">The editor shows an <b>ADiva listing tips</b> box in its right-hand column with these points while you work.</p>
+</section>
+
+<section class="wrap band" id="sizes">
+  <div class="two">
+    <div>
+      <h2>Clothing with sizes</h2>
+      <ol class="steps">
+        <li>In <b>Product data</b>, choose <b>Variable product</b>.</li>
+        <li>Open <b>Attributes</b>, pick <b>Size</b> from the list, choose the sizes you stock, tick <b>Used for variations</b> and click <b>Save attributes</b>.</li>
+        <li>Open <b>Variations</b> and click <b>Generate variations</b>. Expand each one and enter its price and stock.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Things that catch people out</h3>
+      <p>A size with no price is hidden from shoppers. Give every variation a regular price, even when they are all the same.</p>
+      <p>Bags and jewelry are usually simple products. Use sizes only when the shopper has to choose one.</p>
+      <p>Need a size that is not there, like <b>XXL</b>? Add it under <span class="path">Products → Attributes → Size → Configure terms</span>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band" id="bulk">
+  <h2>Many products at once</h2>
+  <div class="two">
+    <div>
+      <p>Fill in a spreadsheet and import it under <span class="path">Products → All Products → Import</span>. Start from the template that ships with the theme, <code>docs/product-import-template.csv</code>. It holds one bag and one dress in three sizes, set to import as drafts.</p>
+      <p>Save the sheet as CSV (UTF-8), choose it in the importer and click <b>Run the importer</b>. Then review the drafts and publish them.</p>
+      <p class="note">Images: paste the full web address of each photo, separated by commas. The photos must already be online, for example in <span class="path">Media → Add New</span>. Leave the column empty and add photos in the editor afterwards if that is easier.</p>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Column</th><th>What to put</th></tr></thead>
+        <tbody>
+          <tr><td>Type</td><td><code>simple</code>, or <code>variable</code> with one <code>variation</code> row per size</td></tr>
+          <tr><td>Published</td><td><code>0</code> for a draft, <code>1</code> to go live</td></tr>
+          <tr><td>Is featured?</td><td><code>1</code> for the Bestseller badge</td></tr>
+          <tr><td>Categories</td><td>Names as in the menu: <code>Handbags, Handbags &gt; Totes</code></td></tr>
+          <tr><td>Parent</td><td>On variation rows, the SKU of the dress they belong to</td></tr>
+          <tr><td>Attribute 1</td><td>Name <code>Size</code>, values <code>S, M, L</code>, global <code>1</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band" id="check">
+  <h2>Before you publish</h2>
+  <ul class="check">
+    <li>The main photo is portrait and sharp, with the product centred</li>
+    <li>There is at least one more photo for the hover view</li>
+    <li>Short description is one or two sentences</li>
+    <li>Price is right; a sale price only if it is really on sale</li>
+    <li>Both parent and child categories are ticked</li>
+    <li>Stock is tracked and the quantity is correct</li>
+    <li>Every size has a price (clothing)</li>
+    <li>Preview looks right on a phone as well</li>
+  </ul>
+</section>
+
+<footer class="wrap">For the ADiva WordPress theme. Menu names follow WooCommerce 9 and may differ slightly in other versions.</footer>
+</body>
+</html>
