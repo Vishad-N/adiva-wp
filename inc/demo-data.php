@@ -102,7 +102,7 @@ function adiva_demo_products(): array {
  * Six gallery backdrops derived from a base tint, so demo galleries feel varied.
  */
 function adiva_demo_tints( string $bg ): array {
-	return array( $bg, '#FCEED3', $bg, '#F7E3C4', $bg, '#FBE8DA' );
+	return array( $bg, '#F6F3EE', $bg, '#F0EBE3', $bg, '#F7F1EC' );
 }
 
 /**

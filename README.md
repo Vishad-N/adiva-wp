@@ -130,12 +130,13 @@ Then open <http://127.0.0.1:8089/>. Pages to try:
 
 | Token | Hex | Use |
 |---|---|---|
-| Cream | `#FDEFD4` | Page canvas |
-| Cream 2 / 3 | `#FCEED3` / `#F7E3C4` | Alternate sections, cards |
+| Canvas | `#FCFBF8` | Page background: warm white, never stark `#FFF` |
+| Surface 2 / 3 | `#F6F3EE` / `#F0EBE3` | Alternate sections, image wells |
+| Paper | `#FFFFFF` | Header, inputs, raised panels |
 | Burgundy | `#2C151B` / `#31181C` | Text, headings, footer |
 | Brand red | `#FD0207` | Large accents, highlights |
 | Button red | `#E00008` | Primary buttons (5:1 with white) |
-| Red text | `#C4000A` | Sale prices, links (5.3:1 on cream) |
+| Red text | `#C4000A` | Sale prices, links (6:1 on the canvas) |
 | Pink | `#FC0393` | Hover states, details |
 | Gold | `#C9A66B` | Flourishes, icons, dividers |
 

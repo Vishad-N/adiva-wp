@@ -8,19 +8,19 @@
 /* ---------- 1. Tokens ---------- */
 :root {
 	/* Brand palette (from the ADiva logo) */
-	--c-cream: #FDEFD4;
-	--c-cream-2: #FCEED3;
-	--c-cream-3: #F7E3C4;
-	--c-paper: #FFF8EA;
+	--c-cream: #FCFBF8;          /* canvas: warm "premium" white, never stark #FFF */
+	--c-cream-2: #F6F3EE;        /* alternate sections */
+	--c-cream-3: #F0EBE3;        /* image wells, notes, hover fills */
+	--c-paper: #FFFFFF;          /* raised surfaces: inputs, cards, header */
 	--c-ink: #2C151B;
 	--c-ink-2: #31181C;
-	--c-muted: #6E5458;          /* 5.6:1 on cream */
+	--c-muted: #6E5458;          /* 6.6:1 on canvas */
 	--c-red: #FD0207;            /* brand red: large accents, glows */
 	--c-red-strong: #E00008;     /* button fill: 5:1 with white text */
-	--c-red-ink: #C4000A;        /* red text on cream: 5.3:1 */
+	--c-red-ink: #C4000A;        /* red text: 6:1 on canvas */
 	--c-pink: #FC0393;
 	--c-gold: #C9A66B;
-	--c-gold-ink: #8A6A33;       /* gold for small text on cream */
+	--c-gold-ink: #7E5F2C;       /* gold for small text: 4.5:1+ on every surface */
 	--c-white: #FFFFFF;
 	--c-line: rgba(44, 21, 27, .14);
 	--c-line-gold: rgba(201, 166, 107, .55);
@@ -293,7 +293,7 @@ button { cursor: pointer; }
 	border: 0; background: transparent; color: var(--c-cream); border-radius: 50%;
 	opacity: .75;
 }
-.announcement__nav:hover { opacity: 1; background: rgba(253, 239, 212, .12); }
+.announcement__nav:hover { opacity: 1; background: rgba(252, 251, 248, .12); }
 @media (max-width: 480px) { .announcement { letter-spacing: .1em; font-size: 10.5px; } }
 
 /* ---------- 5. Header ---------- */
@@ -301,7 +301,7 @@ button { cursor: pointer; }
 	position: sticky;
 	top: 0;
 	z-index: 50;
-	background: rgba(253, 239, 212, .94);
+	background: rgba(252, 251, 248, .94);
 	-webkit-backdrop-filter: saturate(1.2) blur(10px);
 	backdrop-filter: saturate(1.2) blur(10px);
 	border-bottom: 1px solid var(--c-line-gold);
@@ -592,7 +592,7 @@ button { cursor: pointer; }
 	transition: transform .3s var(--ease);
 }
 .modal.is-open .modal__panel { transform: none; }
-.modal__close { position: absolute; top: 8px; right: 8px; z-index: 2; background: rgba(253, 239, 212, .9); }
+.modal__close { position: absolute; top: 8px; right: 8px; z-index: 2; background: rgba(252, 251, 248, .9); }
 
 .qv { display: grid; grid-template-columns: minmax(0, 1fr); }
 .qv__media { background: var(--tint, var(--c-cream-3)); }
@@ -852,7 +852,7 @@ button { cursor: pointer; }
 	width: 40px; height: 40px;
 	display: inline-flex; align-items: center; justify-content: center;
 	border: 0; border-radius: 50%;
-	background: rgba(255, 248, 234, .9);
+	background: rgba(255, 255, 255, .9);
 	color: var(--c-ink);
 	transition: transform .25s var(--ease), color .2s;
 }
@@ -862,7 +862,7 @@ button { cursor: pointer; }
 	display: inline-flex; align-items: center; justify-content: center; gap: 8px;
 	min-height: 42px;
 	border: 0; border-radius: var(--radius);
-	background: rgba(255, 248, 234, .94);
+	background: rgba(255, 255, 255, .94);
 	color: var(--c-ink);
 	font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
 	opacity: 0;
@@ -911,7 +911,7 @@ button { cursor: pointer; }
 }
 .fairtrade__art { width: 110px; opacity: .9; filter: brightness(1.4); }
 .fairtrade__title { color: var(--c-cream); font-size: clamp(28px, 3.4vw, 42px); margin-bottom: 8px; }
-.fairtrade__copy p { color: rgba(253, 239, 212, .82); max-width: 58ch; margin: 0 auto; }
+.fairtrade__copy p { color: rgba(252, 251, 248, .82); max-width: 58ch; margin: 0 auto; }
 @media (min-width: 900px) {
 	.fairtrade__inner { grid-template-columns: auto minmax(0, 1fr) auto; text-align: left; justify-items: start; gap: 40px; }
 	.fairtrade__copy p { margin: 0; }
@@ -1068,23 +1068,23 @@ button { cursor: pointer; }
 .wordmark--footer { color: var(--c-cream); align-items: flex-start; }
 .wordmark--footer:hover { color: var(--c-cream); }
 .wordmark--footer .wordmark__tag { color: var(--c-gold); padding-left: 0; }
-.footer-brand__text { margin-top: 16px; color: rgba(253, 239, 212, .75); max-width: 38ch; font-size: 14px; }
+.footer-brand__text { margin-top: 16px; color: rgba(252, 251, 248, .75); max-width: 38ch; font-size: 14px; }
 .social { list-style: none; display: flex; gap: 6px; padding: 0; margin: 16px 0 0; }
-.social a { display: inline-flex; width: 42px; height: 42px; align-items: center; justify-content: center; border: 1px solid rgba(253, 239, 212, .25); border-radius: 50%; }
+.social a { display: inline-flex; width: 42px; height: 42px; align-items: center; justify-content: center; border: 1px solid rgba(252, 251, 248, .25); border-radius: 50%; }
 .social a:hover { border-color: var(--c-gold); }
 .footer-col__title { font-family: var(--f-sans); font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--c-gold); margin: 0 0 14px; }
 .footer-col__list { list-style: none; margin: 0; padding: 0; }
 .footer-col__list li { margin-bottom: 4px; }
-.footer-col__list a { display: inline-block; padding: 5px 0; font-size: 14px; color: rgba(253, 239, 212, .86); }
+.footer-col__list a { display: inline-block; padding: 5px 0; font-size: 14px; color: rgba(252, 251, 248, .86); }
 @media (min-width: 600px) { .site-footer__main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .site-footer__main { grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 48px; } }
 
-.site-footer__legal { border-top: 1px solid rgba(253, 239, 212, .14); font-size: 12.5px; color: rgba(253, 239, 212, .7); }
+.site-footer__legal { border-top: 1px solid rgba(252, 251, 248, .14); font-size: 12.5px; color: rgba(252, 251, 248, .7); }
 .site-footer__legal-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 20px; }
 .site-footer__legal p { margin: 0; }
 .secure { display: inline-flex; align-items: center; gap: 8px; letter-spacing: .14em; text-transform: uppercase; font-size: 11px; font-weight: 600; color: var(--c-cream); }
 .payments { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.payments li { padding: 4px 9px; border: 1px solid rgba(253, 239, 212, .28); border-radius: 4px; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--c-cream); }
+.payments li { padding: 4px 9px; border: 1px solid rgba(252, 251, 248, .28); border-radius: 4px; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--c-cream); }
 
 /* ---------- 16. Motion ---------- */
 @keyframes marquee { to { transform: translateX(-50%); } }

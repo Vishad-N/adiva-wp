@@ -20,7 +20,7 @@
 	gap: 12px;
 	padding-block: 10px;
 	margin-bottom: 24px;
-	background: rgba(253, 239, 212, .95);
+	background: rgba(252, 251, 248, .95);
 	border-block: 1px solid var(--c-line);
 }
 .toolbar__filter { position: relative; }
@@ -95,7 +95,7 @@
 	position: absolute; left: 14px; bottom: 14px;
 	display: inline-flex; align-items: center; gap: 6px;
 	padding: 6px 10px; border-radius: 99px;
-	background: rgba(255, 248, 234, .88);
+	background: rgba(255, 255, 255, .88);
 	font-size: 11px; letter-spacing: .08em;
 	pointer-events: none;
 	transition: opacity .3s;

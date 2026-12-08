@@ -246,7 +246,7 @@ function adiva_primary_nav(): void {
 								</div>
 								<?php
 								$art = $feat['art'] ?? $arts[ $i % count( $arts ) ];
-								$bg  = $feat['bg'] ?? '#F7E3C4';
+								$bg  = $feat['bg'] ?? '#F0EBE3';
 								?>
 								<a class="mega__feature" href="<?php echo esc_url( $node['url'] ); ?>" style="--tint:<?php echo esc_attr( $bg ); ?>" tabindex="-1">
 									<img src="<?php echo esc_url( adiva_asset( 'images/demo/' . $art . '.svg' ) ); ?>" alt="" width="240" height="300" loading="lazy" decoding="async">

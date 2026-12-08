@@ -32,7 +32,7 @@ $adiva_press = array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', (str
 				<?php for ( $adiva_r = 0; $adiva_r < 2; $adiva_r++ ) : ?>
 					<?php foreach ( $adiva_items as $adiva_p ) : ?>
 						<li<?php echo $adiva_r ? ' aria-hidden="true"' : ''; ?>>
-							<a href="<?php echo esc_url( $adiva_p['url'] ); ?>" style="--tint:<?php echo esc_attr( $adiva_p['bg'] ? $adiva_p['bg'] : '#F7E3C4' ); ?>"<?php echo $adiva_r ? ' tabindex="-1"' : ''; ?>>
+							<a href="<?php echo esc_url( $adiva_p['url'] ); ?>" style="--tint:<?php echo esc_attr( $adiva_p['bg'] ? $adiva_p['bg'] : '#F0EBE3' ); ?>"<?php echo $adiva_r ? ' tabindex="-1"' : ''; ?>>
 								<img src="<?php echo esc_url( $adiva_p['image'] ); ?>" alt="<?php echo $adiva_r ? '' : esc_attr( $adiva_p['title'] ); ?>" width="120" height="150" loading="lazy" decoding="async">
 							</a>
 						</li>

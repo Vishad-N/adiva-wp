@@ -155,6 +155,6 @@ add_filter( 'body_class', 'adiva_body_classes' );
  * Brand colour in the browser chrome on mobile.
  */
 function adiva_meta_theme_color(): void {
-	echo '<meta name="theme-color" content="#FDEFD4">' . "\n";
+	echo '<meta name="theme-color" content="#FCFBF8">' . "\n";
 }
 add_action( 'wp_head', 'adiva_meta_theme_color', 1 );
