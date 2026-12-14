@@ -52,7 +52,7 @@ function adiva_using_demo(): bool {
 function adiva_normalize_product( $product, bool $full = false ): array {
 	$id       = $product->get_id();
 	$image_id = $product->get_image_id();
-	$image    = $image_id ? wp_get_attachment_image_url( $image_id, 'adiva-card' ) : wc_placeholder_img_src( 'adiva-card' );
+	$image    = $image_id ? wp_get_attachment_image_url( $image_id, 'woocommerce_thumbnail' ) : wc_placeholder_img_src( 'woocommerce_thumbnail' );
 
 	$gallery = array();
 	if ( $full ) {

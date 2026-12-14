@@ -37,7 +37,7 @@ a{color:var(--red)}
 .map{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
 @media(min-width:760px){.map{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;max-width:420px;margin-inline:auto;width:100%}
-.media{position:relative;aspect-ratio:4/5;border-radius:8px;background:var(--tint);overflow:hidden}
+.media{position:relative;aspect-ratio:1;border-radius:8px;background:var(--tint);overflow:hidden}
 .media svg{position:absolute;inset:12% 14% 8%;width:72%;height:80%}
 .tag{position:absolute;top:12px;left:12px;background:var(--redfill);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:3px}
 .tag2{left:auto;right:12px;background:var(--ink);color:var(--bg)}
@@ -118,7 +118,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
     <div>
       <h2>What each field does</h2>
       <ul class="key">
-        <li><span class="m">a</span><div><b>Product image</b><span>Right-hand column, “Set product image”. Portrait 4:5, at least 1200 × 1500 px, plain light background. The card crops to this shape.</span></div></li>
+        <li><span class="m">a</span><div><b>Product image</b><span>Right-hand column, “Set product image”. Square 1:1, at least 1200 × 1200 px, plain light background. Other shapes are cropped to a centred square.</span></div></li>
         <li><span class="m">b</span><div><b>Product gallery</b><span>“Add product gallery images”. The first gallery image appears when a shopper hovers the card; all of them show on the product page.</span></div></li>
         <li><span class="m">c</span><div><b>Regular and sale price</b><span>Product data → General. A sale price strikes through the old one and adds the “% off” badge automatically.</span></div></li>
         <li><span class="m">d</span><div><b>Featured</b><span>Publish box → Catalog visibility → “This is a featured product”, or the star in the product list. Shows “Bestseller”. Products under 30 days old show “New” on their own.</span></div></li>
@@ -204,7 +204,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
 <section class="wrap band" id="check">
   <h2>Before you publish</h2>
   <ul class="check">
-    <li>The main photo is portrait and sharp, with the product centred</li>
+    <li>The main photo is square and sharp, with the product centred</li>
     <li>There is at least one more photo for the hover view</li>
     <li>Short description is one or two sentences</li>
     <li>Price is right; a sale price only if it is really on sale</li>

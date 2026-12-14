@@ -23,9 +23,9 @@ $adiva_hbg   = $p['gallery_bgs'][1] ?? '';
 <article class="card" data-product="<?php echo esc_attr( adiva_product_json( $p ) ); ?>" data-id="<?php echo esc_attr( (string) $p['id'] ); ?>">
 	<div class="card__media"<?php echo $adiva_tint; // phpcs:ignore -- escaped above. ?>>
 		<a class="card__img-link" href="<?php echo esc_url( $p['url'] ); ?>" tabindex="-1" aria-hidden="true">
-			<img class="card__img" src="<?php echo esc_url( $p['image'] ); ?>" alt="" width="600" height="750" <?php echo $adiva_eager ? 'fetchpriority="high"' : 'loading="lazy"'; ?> decoding="async">
+			<img class="card__img" src="<?php echo esc_url( $p['image'] ); ?>" alt="" width="600" height="600" <?php echo $adiva_eager ? 'fetchpriority="high"' : 'loading="lazy"'; ?> decoding="async">
 			<?php if ( $adiva_hover && $adiva_hover !== $p['image'] ) : ?>
-				<img class="card__img card__img--alt" src="<?php echo esc_url( $adiva_hover ); ?>" alt="" width="600" height="750" loading="lazy" decoding="async">
+				<img class="card__img card__img--alt" src="<?php echo esc_url( $adiva_hover ); ?>" alt="" width="600" height="600" loading="lazy" decoding="async">
 			<?php elseif ( $adiva_hbg ) : ?>
 				<span class="card__alt-tint" style="--tint2:<?php echo esc_attr( $adiva_hbg ); ?>"></span>
 			<?php endif; ?>

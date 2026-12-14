@@ -134,7 +134,7 @@ for (const vp of VIEWPORTS) {
 				await firstCard.scrollIntoViewIfNeeded();
 				const media = await firstCard.locator('.card__media').boundingBox();
 				expect(media?.width ?? 0).toBeGreaterThan(100);
-				expect(media?.height ?? 0).toBeGreaterThan((media?.width ?? 0) * 1.1); // 4:5 portrait
+				expect(Math.abs((media?.height ?? 0) - (media?.width ?? 0))).toBeLessThanOrEqual(1); // 1:1 square
 				await expect(firstCard.locator('.card__title')).not.toBeEmpty();
 
 				// Buttons, badges and nav links never overflow their own boxes.

@@ -263,7 +263,7 @@
 		var tint = d.bg ? ' style="--tint:' + esc(d.bg) + '"' : '';
 		return '<li class="carousel__slide product-grid__item"><article class="card" data-product="' + esc(JSON.stringify(d)) + '" data-id="' + esc(d.id) + '">' +
 			'<div class="card__media"' + tint + '><a class="card__img-link" href="' + esc(d.url) + '" tabindex="-1" aria-hidden="true">' +
-			'<img class="card__img" src="' + esc(d.image) + '" alt="" width="600" height="750" loading="lazy" decoding="async"></a>' +
+			'<img class="card__img" src="' + esc(d.image) + '" alt="" width="600" height="600" loading="lazy" decoding="async"></a>' +
 			'<button class="card__wish wish-toggle" type="button" aria-pressed="false" data-id="' + esc(d.id) + '"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.6 4.5 6.9 4.5c2 0 3.5 1.1 4.3 2.6.8-1.5 2.3-2.6 4.3-2.6 3.3 0 5.2 3.1 4.1 6.2C19.5 15.4 12 20 12 20Z"/></svg><span class="screen-reader-text">' + esc(T.wishAdd || 'Add to wishlist') + '</span></button>' +
 			'<button class="card__quick" type="button" data-quick-view><span>Quick view</span><span class="screen-reader-text">' + esc(d.title) + '</span></button>' +
 			'</div><div class="card__body"><h3 class="card__title"><a href="' + esc(d.url) + '">' + esc(d.title) + '</a></h3>' +

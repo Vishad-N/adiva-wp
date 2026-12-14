@@ -20,7 +20,7 @@ $adiva_tiles = array(
 			<?php foreach ( $adiva_tiles as $adiva_t ) : ?>
 				<li>
 					<a class="tile" href="<?php echo esc_url( adiva_category_url( $adiva_t[0] ) ); ?>" style="--tint:<?php echo esc_attr( $adiva_t[4] ); ?>">
-						<img class="tile__img" src="<?php echo esc_url( adiva_asset( 'images/demo/' . $adiva_t[3] . '.svg' ) ); ?>" alt="" width="400" height="500" loading="lazy" decoding="async">
+						<img class="tile__img" src="<?php echo esc_url( adiva_asset( 'images/demo/' . $adiva_t[3] . '.svg' ) ); ?>" alt="" width="500" height="500" loading="lazy" decoding="async">
 						<span class="tile__text">
 							<span class="tile__title"><?php echo esc_html( $adiva_t[1] ); ?></span>
 							<span class="tile__sub"><?php echo esc_html( $adiva_t[2] ); ?></span>

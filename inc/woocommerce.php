@@ -84,6 +84,16 @@ add_filter( 'woocommerce_get_catalog_ordering_args', 'adiva_catalog_ordering_arg
 add_filter( 'loop_shop_per_page', static fn() => (int) apply_filters( 'adiva_products_per_page', 12 ), 20 );
 
 /**
+ * Product thumbnails are always a hard 1:1 crop, whatever the Customizer's
+ * "Thumbnail cropping" option says. WooCommerce regenerates images uploaded
+ * before this size existed, so older products become square as well.
+ */
+function adiva_square_thumbnail(): array {
+	return array( 'width' => 600, 'height' => 600, 'crop' => 1 );
+}
+add_filter( 'woocommerce_get_image_size_thumbnail', 'adiva_square_thumbnail' );
+
+/**
  * Live cart count in the header.
  *
  * @param array $fragments Fragments.

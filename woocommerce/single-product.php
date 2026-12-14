@@ -66,7 +66,7 @@ if ( $adiva_wc ) {
 		<div class="product-layout">
 			<div class="gallery" data-gallery>
 				<div class="gallery__main" data-zoom style="--tint:<?php echo esc_attr( $p['gallery_bgs'][0] ?? $p['bg'] ); ?>">
-					<img class="gallery__img" src="<?php echo esc_url( $p['gallery'][0] ); ?>" alt="<?php echo esc_attr( $p['image_alt'] ); ?>" width="1000" height="1250" fetchpriority="high" decoding="async">
+					<img class="gallery__img" src="<?php echo esc_url( $p['gallery'][0] ); ?>" alt="<?php echo esc_attr( $p['image_alt'] ); ?>" width="1000" height="1000" fetchpriority="high" decoding="async">
 					<span class="gallery__hint" aria-hidden="true"><?php echo adiva_icon( 'search', 14 ); // phpcs:ignore ?> <?php esc_html_e( 'Hover or tap to zoom', 'adiva' ); ?></span>
 				</div>
 				<?php if ( count( $p['gallery'] ) > 1 ) : ?>
@@ -74,7 +74,7 @@ if ( $adiva_wc ) {
 						<?php foreach ( $p['gallery'] as $adiva_gi => $adiva_src ) : ?>
 							<li>
 								<button type="button" class="gallery__thumb<?php echo 0 === $adiva_gi ? ' is-active' : ''; ?>" data-src="<?php echo esc_url( $adiva_src ); ?>" data-tint="<?php echo esc_attr( $p['gallery_bgs'][ $adiva_gi ] ?? '' ); ?>" aria-pressed="<?php echo 0 === $adiva_gi ? 'true' : 'false'; ?>" style="--tint:<?php echo esc_attr( $p['gallery_bgs'][ $adiva_gi ] ?? $p['bg'] ); ?>">
-									<img src="<?php echo esc_url( $adiva_src ); ?>" alt="" width="120" height="150" loading="lazy" decoding="async">
+									<img src="<?php echo esc_url( $adiva_src ); ?>" alt="" width="120" height="120" loading="lazy" decoding="async">
 									<span class="screen-reader-text"><?php /* translators: %d: image number */ printf( esc_html__( 'Show image %d', 'adiva' ), (int) $adiva_gi + 1 ); ?></span>
 								</button>
 							</li>

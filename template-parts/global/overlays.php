@@ -66,7 +66,7 @@ defined( 'ABSPATH' ) || exit;
 	<div class="modal__panel">
 		<button class="icon-btn modal__close" type="button" data-close><?php echo adiva_icon( 'close' ); // phpcs:ignore ?><span class="screen-reader-text"><?php esc_html_e( 'Close quick view', 'adiva' ); ?></span></button>
 		<div class="qv">
-			<div class="qv__media"><img class="qv__img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="600" height="750"></div>
+			<div class="qv__media"><img class="qv__img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="600" height="600"></div>
 			<div class="qv__info">
 				<h2 class="qv__title" id="qv-title"></h2>
 				<div class="qv__rating"></div>

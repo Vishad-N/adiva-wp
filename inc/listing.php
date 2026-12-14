@@ -98,7 +98,7 @@ function adiva_listing_panel(): void {
  */
 function adiva_listing_tips_box(): void {
 	$tips = array(
-		__( '<strong>Product image</strong>: portrait 4:5, at least 1200 × 1500 px. Cards crop to this shape.', 'adiva' ),
+		__( '<strong>Product image</strong>: square 1:1, at least 1200 × 1200 px. Other shapes are cropped to a centred square.', 'adiva' ),
 		__( '<strong>Gallery</strong>: the second image appears when shoppers hover a card.', 'adiva' ),
 		__( '<strong>Short description</strong>: one or two sentences; shown in Quick View.', 'adiva' ),
 		__( '<strong>Sale price</strong>: shows the old price struck through and a “% off” badge.', 'adiva' ),

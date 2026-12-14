@@ -35,9 +35,6 @@ function adiva_setup(): void {
 		)
 	);
 
-	// 4:5 portrait crop for every product card.
-	add_image_size( 'adiva-card', 600, 750, true );
-
 	register_nav_menus(
 		array(
 			'primary'            => __( 'Primary (mega menu)', 'adiva' ),
