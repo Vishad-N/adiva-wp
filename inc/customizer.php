@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 function adiva_defaults(): array {
 	return array(
 		'adiva_announcement_enable'  => true,
-		'adiva_announcements'        => __( "THE FALL SALE IS ON: 30% OFF SELECT STYLES|/product-category/fall/\nFREE SHIPPING ON ORDERS OVER $75|/shipping-info/\nHANDMADE IN INDIA · EVERY PIECE ONE OF A KIND|/about-us/", 'adiva' ),
+		'adiva_announcements'        => __( "THE FALL SALE IS ON: 30% OFF SELECT STYLES|/product-category/fall/\nFREE SHIPPING ON ORDERS OVER {free_shipping}|/shipping-info/\nHANDMADE IN INDIA · EVERY PIECE ONE OF A KIND|/about-us/", 'adiva' ),
 		'adiva_hero_eyebrow'         => __( 'Fall ’26 · Handmade in India', 'adiva' ),
 		'adiva_hero_title'           => __( 'Crafted by hand, made for the wanderer.', 'adiva' ),
 		'adiva_hero_text'            => __( 'Embroidered bags, hand-block printed dresses and little treasures — each one made slowly, by artisans whose craft runs through generations.', 'adiva' ),
@@ -27,14 +27,18 @@ function adiva_defaults(): array {
 		'adiva_welcome_title'        => __( 'Welcome to ADiva', 'adiva' ),
 		'adiva_welcome_text'         => __( 'ADiva began with a simple belief: the most beautiful things are made slowly, by hand. We pair centuries-old Indian techniques — zardozi, hand-block printing, mirror work, beading — with easy Western silhouettes, so every bag and dress feels both timeless and entirely yours. Sustainable, handmade and one of a kind.', 'adiva' ),
 		'adiva_fairtrade_text'       => __( 'Our artisans are partners, not suppliers. Fair wages, safe workshops and long-term relationships are woven into every order you place.', 'adiva' ),
-		'adiva_free_shipping'        => 75,
-		'adiva_shipping_text'        => __( "Free standard shipping on orders over $75. Orders are hand-checked and dispatched within 1–2 business days; delivery usually takes 5–12 business days.\nReturns are accepted within 30 days for unused items with tags attached. A small processing fee may apply to non-defective returns. Final-sale items cannot be returned.", 'adiva' ),
+		'adiva_free_shipping'        => 0,
+		'adiva_shipping_text'        => __( "Free standard shipping on orders over {free_shipping}. Orders are hand-checked and dispatched within 1–2 business days; delivery usually takes 5–12 business days.\nReturns are accepted within 30 days for unused items with tags attached. A small processing fee may apply to non-defective returns. Final-sale items cannot be returned.", 'adiva' ),
 		'adiva_return_address'       => '',
 		'adiva_color_accent'         => '#FD0207',
 		'adiva_social_instagram'     => '',
 		'adiva_social_facebook'      => '',
 		'adiva_social_pinterest'     => '',
 		'adiva_social_youtube'       => '',
+		'adiva_social_tiktok'        => '',
+		'adiva_social_x'             => '',
+		'adiva_social_whatsapp'      => '',
+		'adiva_social_linkedin'      => '',
 	);
 }
 
@@ -56,6 +60,10 @@ function adiva_announcements(): array {
 	$out   = array();
 	foreach ( $lines as $line ) {
 		$line = trim( $line );
+		if ( '' === $line ) {
+			continue;
+		}
+		$line = adiva_fill_prices( $line );
 		if ( '' === $line ) {
 			continue;
 		}
@@ -105,13 +113,17 @@ function adiva_customize_register( $wp_customize ): void {
 		array( 'adiva_welcome_title', 'adiva_home', 'text', __( 'Welcome title', 'adiva' ), '' ),
 		array( 'adiva_welcome_text', 'adiva_home', 'textarea', __( 'Welcome text', 'adiva' ), '' ),
 		array( 'adiva_fairtrade_text', 'adiva_home', 'textarea', __( 'Fair trade text', 'adiva' ), '' ),
-		array( 'adiva_free_shipping', 'adiva_shop', 'number', __( 'Free shipping threshold', 'adiva' ), __( 'Shown in trust badges. Set the real rule in WooCommerce → Shipping.', 'adiva' ) ),
+		array( 'adiva_free_shipping', 'adiva_shop', 'number', __( 'Free shipping threshold', 'adiva' ), __( 'Leave at 0 to use the minimum from WooCommerce → Settings → Shipping (Free shipping method). A number here is used only when WooCommerce has no free-shipping minimum. Write {free_shipping} in any message to show this amount in the store currency.', 'adiva' ) ),
 		array( 'adiva_shipping_text', 'adiva_shop', 'textarea', __( 'Shipping & returns (product page)', 'adiva' ), '' ),
 		array( 'adiva_return_address', 'adiva_shop', 'textarea', __( 'Returns address', 'adiva' ), '' ),
-		array( 'adiva_social_instagram', 'adiva_brand', 'url', __( 'Instagram URL', 'adiva' ), '' ),
+		array( 'adiva_social_instagram', 'adiva_brand', 'url', __( 'Instagram URL', 'adiva' ), __( 'Social icons appear in the footer for every link filled in here. Leave a field empty to hide that icon.', 'adiva' ) ),
 		array( 'adiva_social_facebook', 'adiva_brand', 'url', __( 'Facebook URL', 'adiva' ), '' ),
 		array( 'adiva_social_pinterest', 'adiva_brand', 'url', __( 'Pinterest URL', 'adiva' ), '' ),
 		array( 'adiva_social_youtube', 'adiva_brand', 'url', __( 'YouTube URL', 'adiva' ), '' ),
+		array( 'adiva_social_tiktok', 'adiva_brand', 'url', __( 'TikTok URL', 'adiva' ), '' ),
+		array( 'adiva_social_x', 'adiva_brand', 'url', __( 'X (Twitter) URL', 'adiva' ), '' ),
+		array( 'adiva_social_whatsapp', 'adiva_brand', 'url', __( 'WhatsApp link', 'adiva' ), __( 'Use https://wa.me/ followed by the number with country code, e.g. https://wa.me/919876543210', 'adiva' ) ),
+		array( 'adiva_social_linkedin', 'adiva_brand', 'url', __( 'LinkedIn URL', 'adiva' ), '' ),
 	);
 
 	foreach ( $fields as $f ) {

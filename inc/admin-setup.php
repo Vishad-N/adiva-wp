@@ -110,6 +110,11 @@ function adiva_setup_run(): void {
 				}
 			}
 		}
+		// Categories the homepage banners link to.
+		$bags = (int) ( get_term_by( 'slug', 'handbags', 'product_cat' )->term_id ?? 0 );
+		foreach ( adiva_home_category_slugs() as $slug => $name ) {
+			adiva_ensure_term( $name, $slug, $bags, $n );
+		}
 		/* translators: %d: count */
 		$log[] = sprintf( __( '%d product categories created.', 'adiva' ), $n );
 	}

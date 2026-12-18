@@ -95,6 +95,11 @@ function adiva_demo_products(): array {
 			'sales'         => $votes,
 		);
 	}
+	/**
+	 * Swap or extend the demo catalogue (the local preview uses this to show
+	 * the live store's products).
+	 */
+	$products = apply_filters( 'adiva_demo_products', $products );
 	return $products;
 }
 

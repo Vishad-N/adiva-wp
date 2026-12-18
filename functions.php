@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ADIVA_VERSION', '1.0.1' );
+define( 'ADIVA_VERSION', '1.0.4' );
 define( 'ADIVA_DIR', get_template_directory() );
 define( 'ADIVA_URI', get_template_directory_uri() );
 
@@ -21,6 +21,7 @@ $adiva_includes = array(
 	'inc/setup.php',          // Theme supports, menus, image sizes, assets.
 	'inc/menus.php',          // Mega menu walker + default menu tree.
 	'inc/customizer.php',     // Customizer settings.
+	'inc/home.php',           // Homepage images and sections (Customizer).
 	'inc/woocommerce.php',    // WooCommerce integration (only when active).
 	'inc/newsletter.php',     // Footer newsletter capture.
 	'inc/setup-content.php',  // Starter page copy used by the setup tool.

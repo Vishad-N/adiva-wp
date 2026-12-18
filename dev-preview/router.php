@@ -36,6 +36,47 @@ require __DIR__ . '/wp-shim.php';
 require $adiva_root . '/functions.php';
 do_action( 'after_setup_theme' );
 
+// Real products from the live store, if fetched (dev-preview/fetch-live-products.py).
+// Preview only: sample social links so the footer icons show (the real site uses Customize → Brand & Social).
+foreach ( array( 'instagram', 'facebook', 'pinterest', 'youtube', 'tiktok', 'x', 'whatsapp', 'linkedin' ) as $adiva_net ) {
+	$GLOBALS['adiva_preview']['mods'][ 'adiva_social_' . $adiva_net ] = 'https://example.com/' . $adiva_net;
+}
+$adiva_live = __DIR__ . '/live-products.json';
+if ( is_file( $adiva_live ) ) {
+	$adiva_live = json_decode( (string) file_get_contents( $adiva_live ), true ) ?: array();
+	if ( $adiva_live ) {
+		$GLOBALS['adiva_preview']['mods']['adiva_demo_currency']  = $adiva_live[0]['currency_symbol'] ?? '$';
+		$GLOBALS['adiva_preview']['mods']['adiva_free_shipping']  = 1499;
+		$GLOBALS['adiva_preview']['options']['woocommerce_currency'] = '₹' === ( $adiva_live[0]['currency_symbol'] ?? '' ) ? 'INR' : 'USD';
+		add_filter(
+			'adiva_demo_products',
+			static function () use ( $adiva_live ) {
+				$out = array();
+				foreach ( $adiva_live as $i => $p ) {
+					$gallery = $p['gallery'] ?: array( $p['image'] );
+					$out[]   = array_merge(
+						$p,
+						array(
+							'id'          => 9000 + $i,
+							'url'         => home_url( '/product/' . $p['slug'] . '/' ),
+							'price_html'  => '',
+							'bg'          => '#F4EFE8',
+							'gallery'     => $gallery,
+							'gallery_bgs' => array_fill( 0, count( $gallery ), '#F4EFE8' ),
+							'badge'       => in_array( 'best-sellers', $p['categories'], true ) && ! $p['on_sale'] ? 'Bestseller' : '',
+							'type'        => 'simple',
+							'sizes'       => array(),
+							'add_to_cart' => '',
+							'sales'       => (int) $p['date'],
+						)
+					);
+				}
+				return $out;
+			}
+		);
+	}
+}
+
 $pv = &$GLOBALS['adiva_preview'];
 if ( preg_match( '#/page/(\d+)/?$#', $adiva_uri, $m ) ) {
 	$pv['qv']['paged'] = (int) $m[1];

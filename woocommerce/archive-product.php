@@ -28,12 +28,7 @@ $adiva_desc    = is_tax() ? term_description() : '';
 $adiva_orderby = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : ( is_search() ? 'relevance' : 'menu_order' ); // phpcs:ignore WordPress.Security.NonceVerification
 $adiva_next    = $adiva_result['current'] < $adiva_result['pages'] ? get_pagenum_link( $adiva_result['current'] + 1 ) : '';
 $adiva_shown   = min( $adiva_result['total'], ( $adiva_result['current'] - 1 ) * (int) apply_filters( 'adiva_products_per_page', 12 ) + count( $adiva_items ) );
-$adiva_ranges  = array(
-	array( __( 'Under $50', 'adiva' ), 0, 50 ),
-	array( __( '$50 – $100', 'adiva' ), 50, 100 ),
-	array( __( '$100 – $150', 'adiva' ), 100, 150 ),
-	array( __( '$150 & above', 'adiva' ), 150, 0 ),
-);
+$adiva_ranges  = adiva_price_ranges();
 // phpcs:disable WordPress.Security.NonceVerification.Recommended
 $adiva_min = isset( $_GET['min_price'] ) ? (float) $_GET['min_price'] : 0;
 $adiva_max = isset( $_GET['max_price'] ) ? (float) $_GET['max_price'] : 0;

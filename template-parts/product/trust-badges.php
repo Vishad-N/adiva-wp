@@ -7,10 +7,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$adiva_free = (int) adiva_mod( 'adiva_free_shipping' );
+$adiva_free = adiva_free_shipping_amount();
 $adiva_ship = $adiva_free
 	/* translators: %s: amount */
-	? sprintf( __( 'On orders above %s', 'adiva' ), adiva_format_price( $adiva_free ) )
+	? sprintf( __( 'On orders above %s', 'adiva' ), adiva_format_price_whole( $adiva_free ) )
 	: __( 'Fast, tracked delivery', 'adiva' );
 
 $adiva_badges = array(

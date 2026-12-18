@@ -2,3 +2,4 @@ node_modules/
 playwright/test-results/
 playwright/report/
 playwright/screenshots/
+dev-preview/live-products.json

@@ -582,6 +582,134 @@
 		});
 	}
 
+	/* ---------- Homepage: Add to bag buttons, scroll reveal ---------- */
+	function initAddToBag() {
+		doc.addEventListener('click', function (e) {
+			var btn = e.target.closest('[data-add-to-bag]');
+			if (!btn || btn.classList.contains('is-loading')) { return; }
+			var d = cardData(btn);
+			btn.classList.add('is-loading');
+			addToCart(d && d.cart ? d.cart : null, 1).then(function (ok) {
+				btn.classList.remove('is-loading');
+				if (ok) {
+					btn.classList.add('is-added');
+					setTimeout(function () { btn.classList.remove('is-added'); }, 1600);
+				}
+			});
+		});
+	}
+	function initReveal() {
+		var items = $$('[data-reveal]');
+		if (!items.length) { return; }
+		if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			items.forEach(function (el) { el.classList.add('is-in'); });
+			return;
+		}
+		doc.documentElement.classList.add('has-reveal');
+		var io = new IntersectionObserver(function (entries) {
+			entries.forEach(function (en) {
+				if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+			});
+		}, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+		items.forEach(function (el) { io.observe(el); });
+	}
+
+	/* ---------- Hero slides ----------
+	   Wide screens only (phones keep slide 1). Pauses while the tab is hidden,
+	   the hero is off screen, keyboard focus is inside it, or the visitor
+	   pressed pause. With reduced motion it never advances on its own. */
+	function initHeroSlides() {
+		var hero = $('[data-hero-slides]');
+		if (!hero) { return; }
+		var bgs = $$('[data-hero-bg]', hero);
+		var heads = $$('.hero__head [data-hero-set]', hero);
+		var texts = $$('.hero__foot [data-hero-set]', hero);
+		var dots = $$('[data-hero-dot]', hero);
+		var pauseBtn = $('[data-hero-pause]', hero);
+		var wide = window.matchMedia('(min-width: 1100px), (min-width: 600px) and (orientation: landscape)');
+		var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		var ms = (parseFloat(getComputedStyle(hero).getPropertyValue('--hero-interval')) || 6.5) * 1000;
+		var current = 0;
+		var timer = null;
+		var block = { user: reduce, focus: false, off: false };
+
+		if (reduce) { hero.classList.add('is-static'); }
+
+		function mark(list, n) {
+			list.forEach(function (el, k) {
+				el.classList.toggle('is-active', k === n);
+				if (el.hasAttribute('data-hero-set')) {
+					if (k === n) { el.removeAttribute('aria-hidden'); } else { el.setAttribute('aria-hidden', 'true'); }
+				}
+			});
+		}
+		function running() {
+			return wide.matches && !doc.hidden && !block.user && !block.focus && !block.off;
+		}
+		function restartBar() {
+			var d = dots[current];
+			if (!d) { return; }
+			d.classList.toggle('is-active', false);
+			void d.offsetWidth; // reflow so the progress animation starts over
+			d.classList.toggle('is-active', true);
+		}
+		function schedule(restart) {
+			clearTimeout(timer);
+			var on = running();
+			hero.classList.toggle('is-paused', !on);
+			if (on) {
+				if (restart) { restartBar(); }
+				timer = setTimeout(function () { go(current + 1); }, ms);
+			}
+		}
+		function go(n) {
+			var prev = current;
+			current = (n + bgs.length) % bgs.length;
+			if (prev !== current) {
+				var leaving = bgs[prev];
+				leaving.classList.toggle('is-leaving', true);
+				setTimeout(function () { leaving.classList.toggle('is-leaving', false); }, 1300);
+				mark(bgs, current);
+				mark(heads, current);
+				mark(texts, current);
+				dots.forEach(function (d, k) {
+					d.classList.toggle('is-active', k === current);
+					if (k === current) { d.setAttribute('aria-current', 'true'); } else { d.removeAttribute('aria-current'); }
+				});
+			}
+			schedule(false);
+		}
+
+		dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
+		if (pauseBtn) {
+			pauseBtn.addEventListener('click', function () {
+				block.user = !block.user;
+				hero.classList.toggle('is-user-paused', block.user);
+				pauseBtn.setAttribute('aria-pressed', block.user ? 'true' : 'false');
+				pauseBtn.setAttribute('aria-label', block.user ? 'Play slideshow' : 'Pause slideshow');
+				schedule(true);
+			});
+			if (reduce) {
+				hero.classList.add('is-user-paused');
+				pauseBtn.setAttribute('aria-pressed', 'true');
+				pauseBtn.setAttribute('aria-label', 'Play slideshow');
+			}
+		}
+		hero.addEventListener('focusin', function () { block.focus = true; schedule(false); });
+		hero.addEventListener('focusout', function (e) {
+			if (!hero.contains(e.relatedTarget)) { block.focus = false; schedule(true); }
+		});
+		doc.addEventListener('visibilitychange', function () { schedule(true); });
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver(function (entries) {
+				block.off = !entries[0].isIntersecting;
+				schedule(true);
+			}, { threshold: 0.25 }).observe(hero);
+		}
+		if (wide.addEventListener) { wide.addEventListener('change', function () { schedule(true); }); }
+		schedule(false);
+	}
+
 	/* ---------- Boot ---------- */
 	function boot() {
 		initHeader();
@@ -599,6 +727,9 @@
 		initQuantity(doc);
 		initSwatches();
 		initDemoCart();
+		initAddToBag();
+		initReveal();
+		initHeroSlides();
 		// WooCommerce re-renders the mini cart; re-apply steppers there.
 		if (window.jQuery) { window.jQuery(doc.body).on('wc_fragments_refreshed wc_fragments_loaded', function () { initQuantity(doc); }); }
 		window.addEventListener('storage', function (e) { if (e.key === WKEY) { syncWish(); } });

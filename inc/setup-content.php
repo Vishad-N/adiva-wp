@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 function adiva_starter_pages(): array {
 	$story    = 'page-templates/template-story.php';
 	$review   = '<p class="notice-draft">' . esc_html__( 'Starter text — please review and adapt with your own policies and legal advice before launch.', 'adiva' ) . '</p>';
-	$ship_min = (int) adiva_mod( 'adiva_free_shipping' );
+	$ship_min = adiva_free_shipping_amount();
 
 	return array(
 		'about-us'                => array(
@@ -59,7 +59,7 @@ function adiva_starter_pages(): array {
 		'gift-guide'              => array( __( 'Gift Guide', 'adiva' ), '', '<p class="lead">' . esc_html__( 'Handmade gifts for the women who shine brightest — wrapped with care and made by artisan hands.', 'adiva' ) . '</p>' ),
 		'faq'                     => array( __( 'FAQ', 'adiva' ), '', $review . '<h2>' . esc_html__( 'Are your products really handmade?', 'adiva' ) . '</h2><p>' . esc_html__( 'Yes. Every ADiva piece is made by hand in India, so small variations are part of its charm.', 'adiva' ) . '</p><h2>' . esc_html__( 'How long does shipping take?', 'adiva' ) . '</h2><p>' . esc_html__( 'Orders ship within 1–2 business days and usually arrive in 5–12 business days.', 'adiva' ) . '</p><h2>' . esc_html__( 'Can I return an item?', 'adiva' ) . '</h2><p>' . esc_html__( 'Unused items with tags attached can be returned within 30 days. See our Return Policy for details.', 'adiva' ) . '</p>' ),
 		/* translators: %d: free shipping threshold */
-		'shipping-info'           => array( __( 'Shipping Info', 'adiva' ), '', $review . '<p>' . esc_html( sprintf( __( 'Free standard shipping on orders over $%d.', 'adiva' ), $ship_min ) ) . '</p><p>' . esc_html__( 'Orders are dispatched within 1–2 business days. Standard delivery usually takes 5–12 business days depending on destination.', 'adiva' ) . '</p>' ),
+		'shipping-info'           => array( __( 'Shipping Info', 'adiva' ), '', $review . ( $ship_min ? '<p>' . esc_html( sprintf( /* translators: %s: amount in the store currency */ __( 'Free standard shipping on orders over %s.', 'adiva' ), adiva_format_price_whole( $ship_min ) ) ) . '</p>' : '' ) . '<p>' . esc_html__( 'Orders are dispatched within 1–2 business days. Standard delivery usually takes 5–12 business days depending on destination.', 'adiva' ) . '</p>' ),
 		'return-policy'           => array( __( 'Return Policy', 'adiva' ), '', $review . '<p>' . esc_html__( 'We accept returns within 30 days of delivery for unused items with original tags attached. A small processing fee may apply to non-defective returns. Final-sale items cannot be returned or exchanged.', 'adiva' ) . '</p><p>' . esc_html__( 'To start a return or exchange, contact us with your order number.', 'adiva' ) . '</p>' ),
 		'privacy-policy'          => array( __( 'Privacy Policy', 'adiva' ), '', $review ),
 		'terms-and-conditions'    => array( __( 'Terms & Conditions', 'adiva' ), '', $review ),

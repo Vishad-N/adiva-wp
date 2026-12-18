@@ -54,10 +54,10 @@ defined( 'ABSPATH' ) || exit;
 			</div>
 		<?php endif; ?>
 		<?php
-		$adiva_free = (int) adiva_mod( 'adiva_free_shipping' );
+		$adiva_free = adiva_free_shipping_amount();
 		if ( $adiva_free ) :
 			?>
-			<p class="drawer__note"><?php echo adiva_icon( 'truck', 18 ); // phpcs:ignore ?> <?php /* translators: %s: amount */ printf( esc_html__( 'Free shipping on orders over %s', 'adiva' ), esc_html( adiva_format_price( $adiva_free ) ) ); ?></p>
+			<p class="drawer__note"><?php echo adiva_icon( 'truck', 18 ); // phpcs:ignore ?> <?php /* translators: %s: amount */ printf( esc_html__( 'Free shipping on orders over %s', 'adiva' ), esc_html( adiva_format_price_whole( $adiva_free ) ) ); ?></p>
 		<?php endif; ?>
 	</div>
 </aside>

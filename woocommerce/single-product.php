@@ -32,9 +32,9 @@ if ( ! $p ) :
 	return;
 endif;
 
-$adiva_shipping = array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) adiva_mod( 'adiva_shipping_text' ) ) ) );
+$adiva_shipping = array_filter( array_map( 'adiva_fill_prices', array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) adiva_mod( 'adiva_shipping_text' ) ) ) ) );
 $adiva_return   = trim( (string) adiva_mod( 'adiva_return_address' ) );
-$adiva_free     = (int) adiva_mod( 'adiva_free_shipping' );
+$adiva_free     = adiva_free_shipping_amount();
 $adiva_cat      = $p['categories'][0] ?? '';
 $adiva_reviews  = $adiva_wc && comments_open() && 'yes' === get_option( 'woocommerce_enable_reviews', 'yes' );
 
@@ -66,7 +66,7 @@ if ( $adiva_wc ) {
 		<div class="product-layout">
 			<div class="gallery" data-gallery>
 				<div class="gallery__main" data-zoom style="--tint:<?php echo esc_attr( $p['gallery_bgs'][0] ?? $p['bg'] ); ?>">
-					<img class="gallery__img" src="<?php echo esc_url( $p['gallery'][0] ); ?>" alt="<?php echo esc_attr( $p['image_alt'] ); ?>" width="1000" height="1000" fetchpriority="high" decoding="async">
+					<img class="gallery__img" src="<?php echo esc_url( $p['gallery'][0] ); ?>" alt="<?php echo esc_attr( $p['image_alt'] ?: $p['title'] ); ?>" width="1000" height="1000" fetchpriority="high" decoding="async">
 					<span class="gallery__hint" aria-hidden="true"><?php echo adiva_icon( 'search', 14 ); // phpcs:ignore ?> <?php esc_html_e( 'Hover or tap to zoom', 'adiva' ); ?></span>
 				</div>
 				<?php if ( count( $p['gallery'] ) > 1 ) : ?>

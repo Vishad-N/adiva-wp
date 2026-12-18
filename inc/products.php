@@ -103,7 +103,8 @@ function adiva_normalize_product( $product, bool $full = false ): array {
 		'rating'        => (float) $product->get_average_rating(),
 		'rating_count'  => (int) $product->get_rating_count(),
 		'image'         => $image,
-		'image_alt'     => $image_id ? (string) get_post_meta( $image_id, '_wp_attachment_image_alt', true ) : $product->get_name(),
+		// Alt text from the Media Library, or the product name when it is empty.
+		'image_alt'     => adiva_image_alt( (int) $image_id, $product->get_name() ),
 		'bg'            => '',
 		'gallery'       => $gallery,
 		'gallery_bgs'   => array(),

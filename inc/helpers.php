@@ -42,6 +42,10 @@ function adiva_icon( string $name, int $size = 22 ): string {
 		'facebook' => '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5Z"/>',
 		'pinterest' => '<circle cx="12" cy="12" r="9"/><path d="M11 8.5c3-1 5.5.8 5 3.6-.4 2.4-2.7 3.4-4 2.4M11.5 11 9 21"/>',
 		'youtube'  => '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3Z"/>',
+		'tiktok'   => '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/>',
+		'x'        => '<path d="M4 4h4.5L20 20h-4.5Z"/><path d="M20 4l-6.4 7M10.4 13 4 20"/>',
+		'whatsapp' => '<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19Z"/><path d="M9.3 8.2c-.4 2.9 3 6.6 6.4 6.3l.7-1.4-1.9-1-1 .9c-1-.3-2.2-1.5-2.5-2.5l.9-1-1-1.9Z"/>',
+		'linkedin' => '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5a2.6 2.6 0 0 1 5 0V17"/>',
 		'arrow'    => '<path d="M4 12h15M13 6l6 6-6 6"/>',
 	);
 	if ( ! isset( $paths[ $name ] ) ) {
@@ -87,10 +91,228 @@ function adiva_rating( float $rating, int $count = 0, bool $show_count = true ):
  */
 function adiva_format_price( float $amount ): string {
 	if ( function_exists( 'wc_price' ) ) {
-		return wp_strip_all_tags( wc_price( $amount ) );
+		return html_entity_decode( wp_strip_all_tags( wc_price( $amount, array( 'currency' => adiva_client_currency() ) ) ), ENT_QUOTES, 'UTF-8' );
 	}
 	$symbol = get_theme_mod( 'adiva_demo_currency', '$' );
 	return $symbol . number_format( $amount, ( floor( $amount ) == $amount ) ? 0 : 2 );
+}
+
+/**
+ * A whole-number price in the visitor's currency, for labels such as "Under ₹500".
+ */
+function adiva_format_price_whole( float $amount ): string {
+	if ( function_exists( 'wc_price' ) ) {
+		return html_entity_decode( wp_strip_all_tags( wc_price( $amount, array( 'decimals' => 0, 'currency' => adiva_client_currency() ) ) ), ENT_QUOTES, 'UTF-8' );
+	}
+	return get_theme_mod( 'adiva_demo_currency', '$' ) . number_format( $amount );
+}
+
+/**
+ * The store's own (default) currency, as set in WooCommerce → Settings → General.
+ */
+function adiva_base_currency(): string {
+	return function_exists( 'get_woocommerce_currency' ) ? (string) get_option( 'woocommerce_currency', 'INR' ) : '';
+}
+
+/**
+ * The currency this visitor is shopping in. With WooCommerce Multilingual
+ * & Multicurrency it is the visitor's selected/geolocated currency;
+ * otherwise the store currency. Other switchers can use `adiva_client_currency`.
+ */
+function adiva_client_currency(): string {
+	$currency = (string) apply_filters( 'wcml_price_currency', null );
+	if ( '' === $currency && function_exists( 'get_woocommerce_currency' ) ) {
+		$currency = get_woocommerce_currency();
+	}
+	return (string) apply_filters( 'adiva_client_currency', $currency );
+}
+
+/**
+ * Convert an amount from the store currency into the visitor's currency,
+ * using the multi-currency plugin's exchange rate. Unchanged when the
+ * visitor is on the store currency or no switcher is active.
+ */
+function adiva_convert_price( float $amount ): float {
+	$client = adiva_client_currency();
+	if ( ! $amount || '' === $client || adiva_base_currency() === $client ) {
+		return $amount;
+	}
+	if ( has_filter( 'wcml_raw_price_amount' ) ) {
+		$amount = (float) apply_filters( 'wcml_raw_price_amount', $amount, $client );
+	}
+	return (float) apply_filters( 'adiva_convert_price', $amount, $client );
+}
+
+/**
+ * Price filter ranges for the shop page, in the store currency.
+ *
+ * Returns [ label, min, max ] rows; 0 means "no limit". The three steps
+ * suit the currency (₹500 / ₹1,000 / ₹2,000 for rupees, 50 / 100 / 150
+ * otherwise) and can be changed with the `adiva_price_steps` filter.
+ *
+ * @return array<int, array{0:string,1:float,2:float}>
+ */
+function adiva_price_ranges(): array {
+	$steps = adiva_price_steps();
+	if ( ! $steps ) {
+		return array();
+	}
+
+	$f      = 'adiva_format_price_whole';
+	/* translators: %s: price */
+	$ranges = array( array( sprintf( __( 'Under %s', 'adiva' ), $f( $steps[0] ) ), 0.0, $steps[0] ) );
+	for ( $i = 1, $n = count( $steps ); $i < $n; $i++ ) {
+		/* translators: 1: lower price, 2: upper price */
+		$ranges[] = array( sprintf( __( '%1$s – %2$s', 'adiva' ), $f( $steps[ $i - 1 ] ), $f( $steps[ $i ] ) ), $steps[ $i - 1 ], $steps[ $i ] );
+	}
+	$last = end( $steps );
+	/* translators: %s: price */
+	$ranges[] = array( sprintf( __( '%s & above', 'adiva' ), $f( $last ) ), $last, 0.0 );
+	return $ranges;
+}
+
+/**
+ * Price steps in the store currency, lowest first, used by the shop price
+ * filter and the "Gifts under …" menu links. Change with `adiva_price_steps`.
+ *
+ * @return float[]
+ */
+function adiva_price_steps(): array {
+	$currency = adiva_client_currency();
+	$defaults = array(
+		'INR' => array( 500, 1000, 2000 ),
+		'USD' => array( 10, 25, 50 ),
+		'AED' => array( 25, 50, 100 ),
+		'EUR' => array( 10, 25, 50 ),
+		'GBP' => array( 10, 25, 50 ),
+		'JPY' => array( 5000, 10000, 20000 ),
+	);
+	if ( isset( $defaults[ $currency ] ) ) {
+		$steps = $defaults[ $currency ];
+	} else {
+		// Another currency: convert the store currency's steps and round them.
+		$steps = array_map( static fn( $v ) => adiva_nice_amount( adiva_convert_price( (float) $v ) ), $defaults[ adiva_base_currency() ] ?? array( 50, 100, 150 ) );
+	}
+	$steps = apply_filters( 'adiva_price_steps', $steps, $currency );
+	$steps = array_values( array_unique( array_filter( array_map( 'floatval', (array) $steps ), static fn( $v ) => $v > 0 ) ) );
+	sort( $steps );
+	return $steps;
+}
+
+/**
+ * Round to a tidy label value: 1, 2, 2.5 or 5 times a power of ten.
+ */
+function adiva_nice_amount( float $v ): float {
+	if ( $v <= 0 ) {
+		return 0.0;
+	}
+	$mag  = 10 ** floor( log10( $v ) );
+	$best = $mag;
+	foreach ( array( 1, 2, 2.5, 5, 10 ) as $m ) {
+		if ( abs( $m * $mag - $v ) < abs( $best - $v ) ) {
+			$best = $m * $mag;
+		}
+	}
+	return (float) $best;
+}
+
+/**
+ * "Gifts under …" menu links: one per price step, each opening the shop
+ * filtered to that maximum price, labelled in the store currency.
+ *
+ * @return array<int, array{label:string,url:string}>
+ */
+function adiva_gift_price_links(): array {
+	$out = array();
+	foreach ( adiva_price_steps() as $step ) {
+		$out[] = array(
+			/* translators: %s: price in the store currency */
+			'label' => sprintf( __( 'Gifts Under %s', 'adiva' ), adiva_format_price_whole( $step ) ),
+			'url'   => add_query_arg( 'max_price', (string) (int) $step, adiva_shop_url() ),
+		);
+	}
+	return $out;
+}
+
+/**
+ * Free-shipping minimum in the visitor's currency. WooCommerce's own Free
+ * shipping method (lowest enabled minimum across zones) wins; the
+ * Customizer number (in the store currency) is the fallback. With
+ * WooCommerce Multilingual & Multicurrency, a minimum typed for the
+ * visitor's currency in the method settings is used as is; otherwise the
+ * store-currency minimum is converted and rounded up. 0 = don't advertise.
+ */
+function adiva_free_shipping_amount(): float {
+	static $amount = null;
+	if ( null !== $amount ) {
+		return $amount;
+	}
+	$amount = 0.0;
+	$client = adiva_client_currency();
+	$base   = adiva_base_currency();
+	$own    = false; // True when the amount is already in the visitor's currency.
+	if ( class_exists( 'WC_Shipping_Zones' ) && class_exists( 'WC_Shipping_Zone' ) ) {
+		$zones   = WC_Shipping_Zones::get_zones();
+		$zones[] = array( 'shipping_methods' => ( new WC_Shipping_Zone( 0 ) )->get_shipping_methods() );
+		foreach ( $zones as $zone ) {
+			foreach ( (array) ( $zone['shipping_methods'] ?? array() ) as $method ) {
+				if ( ! is_object( $method ) || 'free_shipping' !== $method->id || 'yes' !== $method->enabled ) {
+					continue;
+				}
+				// Raw saved settings: the store-currency minimum plus any per-currency ones.
+				$s = (array) get_option( 'woocommerce_free_shipping_' . (int) $method->instance_id . '_settings', array() );
+				if ( ! in_array( $s['requires'] ?? '', array( 'min_amount', 'either' ), true ) ) {
+					continue;
+				}
+				$min      = (float) ( $s['min_amount'] ?? 0 );
+				$is_own   = false;
+				$per_curr = 'min_amount_' . $client;
+				if ( $client !== $base && ! empty( $s[ $per_curr ] ) && (float) $s[ $per_curr ] > 0 ) {
+					$min    = (float) $s[ $per_curr ];
+					$is_own = true;
+				} elseif ( $min > 0 ) {
+					$min = adiva_convert_price( $min );
+				}
+				if ( $min > 0 && ( ! $amount || $min < $amount ) ) {
+					$amount = $min;
+					$own    = $is_own;
+				}
+			}
+		}
+	}
+	if ( ! $amount ) {
+		$amount = adiva_convert_price( (float) adiva_mod( 'adiva_free_shipping' ) );
+	}
+	if ( ! $amount && ! function_exists( 'WC' ) ) {
+		$amount = 75.0; // Demo preview without WooCommerce.
+	}
+	// A converted amount is shown as a whole number, so round it up rather
+	// than promise free shipping slightly below the real threshold.
+	if ( ! $own && $client !== $base ) {
+		$amount = ceil( $amount );
+	}
+	return $amount;
+}
+
+/**
+ * Replace {free_shipping} in Customizer text with the amount in the store
+ * currency. A line that needs the amount is dropped when there is none.
+ */
+function adiva_fill_prices( string $text ): string {
+	if ( false === strpos( $text, '{free_shipping}' ) ) {
+		return $text;
+	}
+	$amount = adiva_free_shipping_amount();
+	return $amount ? str_replace( '{free_shipping}', adiva_format_price_whole( $amount ), $text ) : '';
+}
+
+/**
+ * Alt text for a Media Library image, falling back to the given text
+ * (usually the product name) when none has been written.
+ */
+function adiva_image_alt( int $image_id, string $fallback ): string {
+	$alt = $image_id ? trim( (string) get_post_meta( $image_id, '_wp_attachment_image_alt', true ) ) : '';
+	return '' !== $alt ? $alt : $fallback;
 }
 
 /**
@@ -192,4 +414,26 @@ function adiva_page_url( string $slug ): string {
  */
 function adiva_asset( string $path ): string {
 	return ADIVA_URI . '/assets/' . ltrim( $path, '/' );
+}
+
+/**
+ * Payment-method mark for the footer, drawn inline (no image requests).
+ * Known names get their brand mark; anything else shows as text.
+ */
+function adiva_payment_logo( string $name ): string {
+	$key   = strtolower( preg_replace( '/[^a-z]/i', '', $name ) );
+	$key   = 'americanexpress' === $key ? 'amex' : $key;
+	$apple = '<path fill="#000" d="M9.9 9.5c0-1.6 1.3-2.4 1.4-2.5-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.1-.6C3.2 5.7 2.2 6.4 1.6 7.4c-1.1 2-.3 4.9.8 6.5.5.8 1.2 1.7 2 1.6.8 0 1.1-.5 2.1-.5s1.3.5 2.1.5c.9 0 1.5-.8 2-1.6.6-.9.9-1.8.9-1.8s-1.6-.7-1.6-2.6ZM8.3 4.7c.4-.5.7-1.2.7-2-.6 0-1.4.4-1.9 1-.4.5-.8 1.2-.7 1.9.7.1 1.4-.4 1.9-.9Z"/>';
+	$logos = array(
+		'visa'       => '<svg viewBox="0 0 48 16"><text x="24" y="13.5" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-style="italic" font-size="15" letter-spacing=".4" fill="#1A1F71">VISA</text></svg>',
+		'mastercard' => '<svg viewBox="0 0 48 30"><circle cx="18" cy="15" r="11" fill="#EB001B"/><circle cx="30" cy="15" r="11" fill="#F79E1B"/><path fill="#FF5F00" d="M24 5.8a11 11 0 0 1 0 18.4 11 11 0 0 1 0-18.4Z"/></svg>',
+		'amex'       => '<svg viewBox="0 0 48 30"><rect width="48" height="30" rx="4" fill="#2E77BC"/><text x="24" y="19.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="11" letter-spacing=".6" fill="#fff">AMEX</text></svg>',
+		'paypal'     => '<svg viewBox="0 0 60 16"><text x="30" y="13" text-anchor="middle" font-family="Verdana,Arial,Helvetica,sans-serif" font-weight="700" font-style="italic" font-size="14"><tspan fill="#003087">Pay</tspan><tspan fill="#009CDE">Pal</tspan></text></svg>',
+		'applepay'   => '<svg viewBox="0 0 44 18"><g transform="translate(1 0)">' . $apple . '</g><text x="15" y="14.5" font-family="-apple-system,Segoe UI,Arial,Helvetica,sans-serif" font-weight="600" font-size="14" fill="#000">Pay</text></svg>',
+		'upi'        => '<svg viewBox="0 0 48 18"><text x="2" y="14.5" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-style="italic" font-size="15" fill="#5F6368">UPI</text><path fill="#F37021" d="M34 2l6 7-6 7Z"/><path fill="#00A651" d="M39 2l6 7-6 7Z"/></svg>',
+	);
+	if ( ! isset( $logos[ $key ] ) ) {
+		return '<span class="payments__text">' . esc_html( $name ) . '</span>';
+	}
+	return str_replace( '<svg ', '<svg role="img" aria-label="' . esc_attr( $name ) . '" focusable="false" ', $logos[ $key ] );
 }

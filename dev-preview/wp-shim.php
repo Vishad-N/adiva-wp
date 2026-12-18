@@ -114,8 +114,8 @@ function admin_url( $path = '' ) { return home_url( '/wp-admin/' . ltrim( $path,
 function wp_login_url() { return home_url( '/my-account/' ); }
 function get_template_directory() { return adiva_pv( 'theme_dir' ); }
 function get_template_directory_uri() { return adiva_pv( 'base' ); }
-function get_theme_mod( $k, $d = false ) { return $d; }
-function get_option( $k, $d = false ) { return $d; }
+function get_theme_mod( $k, $d = false ) { return $GLOBALS['adiva_preview']['mods'][ $k ] ?? $d; }
+function get_option( $k, $d = false ) { return $GLOBALS['adiva_preview']['options'][ $k ] ?? $d; }
 function bloginfo( $k = '' ) { echo esc_html( get_bloginfo( $k ) ); }
 function get_bloginfo( $k = '' ) { return 'charset' === $k ? 'UTF-8' : 'ADiva'; }
 function language_attributes() { echo 'lang="en-US"'; }
