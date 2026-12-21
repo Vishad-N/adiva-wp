@@ -39,6 +39,10 @@ function adiva_defaults(): array {
 		'adiva_social_x'             => '',
 		'adiva_social_whatsapp'      => '',
 		'adiva_social_linkedin'      => '',
+		'adiva_contact_email'        => '',
+		'adiva_contact_phone'        => '',
+		'adiva_contact_hours'        => '',
+		'adiva_contact_address'      => '',
 	);
 }
 

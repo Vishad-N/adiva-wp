@@ -315,13 +315,8 @@ function adiva_default_footer_menus(): array {
 			'title' => __( 'Company', 'adiva' ),
 			'links' => array(
 				array( __( 'About Us', 'adiva' ), adiva_page_url( 'about-us' ) ),
-				array( __( 'Brand Ambassador', 'adiva' ), adiva_page_url( 'brand-ambassador' ) ),
-				array( __( 'Careers', 'adiva' ), adiva_page_url( 'careers' ) ),
-				array( __( 'Accessibility Statement', 'adiva' ), adiva_page_url( 'accessibility-statement' ) ),
 				array( __( 'Do Not Sell or Share My Personal Information', 'adiva' ), adiva_page_url( 'data-privacy-opt-out' ) ),
 				array( __( 'Privacy Policy', 'adiva' ), adiva_page_url( 'privacy-policy' ) ),
-				array( __( 'Wholesale', 'adiva' ), adiva_page_url( 'wholesale' ) ),
-				array( __( 'Corporate Gifting', 'adiva' ), adiva_page_url( 'corporate-gifting' ) ),
 			),
 		),
 		'footer-help'        => array(
@@ -329,7 +324,7 @@ function adiva_default_footer_menus(): array {
 			'links' => array(
 				array( __( 'FAQ', 'adiva' ), adiva_page_url( 'faq' ) ),
 				array( __( 'Contact Us', 'adiva' ), adiva_page_url( 'contact-us' ) ),
-				array( __( 'Start a Return or Exchange', 'adiva' ), adiva_page_url( 'return-policy' ) ),
+				array( __( 'Start a Return or Exchange', 'adiva' ), adiva_page_url( 'start-a-return' ) ),
 				array( __( 'Return Policy', 'adiva' ), adiva_page_url( 'return-policy' ) ),
 				array( __( 'Shipping Info', 'adiva' ), adiva_page_url( 'shipping-info' ) ),
 			),

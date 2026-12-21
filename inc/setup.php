@@ -155,3 +155,32 @@ function adiva_meta_theme_color(): void {
 	echo '<meta name="theme-color" content="#FCFBF8">' . "\n";
 }
 add_action( 'wp_head', 'adiva_meta_theme_color', 1 );
+
+/**
+ * Browser-tab icon. A Site Icon chosen in Customize → Site Identity wins.
+ */
+function adiva_favicon(): void {
+	if ( has_site_icon() ) {
+		return;
+	}
+	printf(
+		'<link rel="icon" href="%1$s" sizes="32x32"><link rel="icon" href="%2$s" type="image/svg+xml"><link rel="apple-touch-icon" href="%3$s">' . "\n",
+		esc_url( adiva_asset( 'images/favicon.ico' ) . '?ver=' . ADIVA_VERSION ),
+		esc_url( adiva_asset( 'images/favicon.svg' ) . '?ver=' . ADIVA_VERSION ),
+		esc_url( adiva_asset( 'images/apple-touch-icon.png' ) . '?ver=' . ADIVA_VERSION )
+	);
+}
+add_action( 'wp_head', 'adiva_favicon', 2 );
+add_action( 'admin_head', 'adiva_favicon' );
+add_action( 'login_head', 'adiva_favicon' );
+
+/**
+ * Answer /favicon.ico with the brand icon instead of the WordPress logo.
+ */
+function adiva_favicon_ico(): void {
+	if ( ! has_site_icon() ) {
+		wp_safe_redirect( adiva_asset( 'images/favicon.ico' ) );
+		exit;
+	}
+}
+add_action( 'do_faviconico', 'adiva_favicon_ico', 5 );

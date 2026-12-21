@@ -90,7 +90,7 @@ Then open <http://127.0.0.1:8089/>. Pages to try:
 2. Activate **ADiva** under **Appearance → Themes**.
 3. Install and activate **WooCommerce**, then run its setup wizard so the Shop, Cart, Checkout and My Account pages exist.
 4. Open **Appearance → ADiva Setup** and click **Run setup**. Every step is idempotent. It:
-   - creates the starter pages (About Us, Our Story, Sustainability, Behind the Product, FAQ, Shipping Info, Return Policy, Privacy, Terms, Contact, Wholesale, Corporate Gifting, Careers, Accessibility, Data Privacy Opt-Out, Gift Guide, Wishlist)
+   - creates the starter pages (About Us, Our Story, Sustainability, Behind the Product, FAQ, Start a Return, Shipping Info, Return Policy, Privacy, Terms, Contact, Data Privacy Opt-Out, Gift Guide, Wishlist). After a theme update, any that are missing are also created on your first dashboard visit; existing pages are never changed
    - creates every product category from the menu hierarchy
    - builds the Primary mega menu and three footer menus, and assigns them
    - creates a Home page and sets it as the front page
@@ -125,6 +125,13 @@ Then open <http://127.0.0.1:8089/>. Pages to try:
 | `adiva_newsletter_signup` | Action fired with each newsletter email |
 
 ---
+
+### Content pages
+
+Edit the text under **Pages** as normal headings, paragraphs and lists; the template adds the design. The first heading and paragraph become the page header, and each later heading becomes a section. In the FAQ, use H2 for topics and H3 for questions.
+
+- Email, phone, hours and address: **Customize → ADiva Theme → Contact details**
+- Contact, return and privacy requests are emailed to that address and also saved under **Messages** in the dashboard
 
 ## Design system
 
@@ -183,7 +190,7 @@ To reuse a Chromium that is already installed, set `PW_CHROMIUM_PATH=/path/to/ch
 ├── header.php, footer.php              Chrome, drawers, Quick View dialog
 ├── front-page.php                      Homepage section flow
 ├── page.php, single.php, index.php, archive.php, search.php, 404.php, searchform.php, comments.php
-├── page-templates/                     Brand Story, Wishlist
+├── page-templates/                     Brand Story, Contact, FAQ, Start a Return, Policy, Wishlist
 ├── woocommerce/                        archive-product, single-product, content-product
 ├── template-parts/
 │   ├── header/                         Announcement bar

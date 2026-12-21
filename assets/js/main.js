@@ -710,9 +710,42 @@
 		schedule(false);
 	}
 
+	/* ---------- Designed pages ----------
+	   Soft light that follows the pointer in dark bands, and the "On this
+	   page" list marking the section being read. */
+	function initPages() {
+		if (window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+			$$('.fx-spot').forEach(function (spot) {
+				var band = spot.closest('section, header');
+				band.addEventListener('pointermove', function (e) {
+					var r = band.getBoundingClientRect();
+					spot.style.transform = 'translate3d(' + (e.clientX - r.left - r.width / 2) + 'px,' + (e.clientY - r.top - r.height / 2) + 'px,0)';
+				}, { passive: true });
+				band.addEventListener('pointerleave', function () { spot.style.transform = ''; });
+			});
+		}
+		var links = $$('[data-toc] a');
+		if (!links.length || !('IntersectionObserver' in window)) { return; }
+		var io = new IntersectionObserver(function (entries) {
+			entries.forEach(function (en) {
+				if (!en.isIntersecting) { return; }
+				links.forEach(function (a) {
+					var on = a.getAttribute('href') === '#' + en.target.id;
+					a.classList.toggle('is-current', on);
+					if (on) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
+				});
+			});
+		}, { rootMargin: '-20% 0px -65% 0px' });
+		links.forEach(function (a) {
+			var s = doc.getElementById(a.getAttribute('href').slice(1));
+			if (s) { io.observe(s); }
+		});
+	}
+
 	/* ---------- Boot ---------- */
 	function boot() {
 		initHeader();
+		initPages();
 		initAnnouncement();
 		initMega();
 		initOverlays();

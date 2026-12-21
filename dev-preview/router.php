@@ -41,6 +41,10 @@ do_action( 'after_setup_theme' );
 foreach ( array( 'instagram', 'facebook', 'pinterest', 'youtube', 'tiktok', 'x', 'whatsapp', 'linkedin' ) as $adiva_net ) {
 	$GLOBALS['adiva_preview']['mods'][ 'adiva_social_' . $adiva_net ] = 'https://example.com/' . $adiva_net;
 }
+// Preview only: sample contact details (the real site uses Customize → Contact details).
+$GLOBALS['adiva_preview']['mods']['adiva_contact_email']   = 'hello@example.com';
+$GLOBALS['adiva_preview']['mods']['adiva_contact_phone']   = '+00 00000 00000';
+$GLOBALS['adiva_preview']['mods']['adiva_contact_hours']   = 'Sample: Monday to Saturday, 10am to 6pm';
 $adiva_live = __DIR__ . '/live-products.json';
 if ( is_file( $adiva_live ) ) {
 	$adiva_live = json_decode( (string) file_get_contents( $adiva_live ), true ) ?: array();
@@ -119,7 +123,7 @@ if ( isset( $_GET['s'] ) ) {
 	$pages['checkout']   = array( 'Checkout', '', '<p class="lead">Checkout renders here once WooCommerce is active.</p>' );
 	$pages['my-account'] = array( 'My account', '', '<p class="lead">Login and account pages render here once WooCommerce is active.</p>' );
 	if ( isset( $pages[ $slug ] ) ) {
-		$pv['post']  = array( 'title' => $pages[ $slug ][0], 'content' => $pages[ $slug ][2] );
+		$pv['post']  = array( 'slug' => $slug, 'title' => $pages[ $slug ][0], 'content' => $pages[ $slug ][2] );
 		$pv['title'] = $pages[ $slug ][0] . ' — ADiva';
 		$adiva_template = $pages[ $slug ][1] ? $pages[ $slug ][1] : 'page.php';
 	} else {

@@ -1,7 +1,7 @@
 {
   "name": "adiva-theme",
   "private": true,
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "ADiva WordPress theme — Playwright layout tests only (the theme itself has no build step).",
   "scripts": {
     "preview": "php -S 127.0.0.1:8089 -t . dev-preview/router.php",

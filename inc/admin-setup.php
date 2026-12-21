@@ -74,25 +74,7 @@ function adiva_setup_run(): void {
 	$log   = array();
 
 	if ( in_array( 'pages', $steps, true ) ) {
-		$n = 0;
-		foreach ( adiva_starter_pages() as $slug => $page ) {
-			if ( get_page_by_path( $slug ) ) {
-				continue;
-			}
-			$id = wp_insert_post(
-				array(
-					'post_type'    => 'page',
-					'post_status'  => 'publish',
-					'post_name'    => $slug,
-					'post_title'   => $page[0],
-					'post_content' => $page[2],
-				)
-			);
-			if ( $id && ! is_wp_error( $id ) && $page[1] ) {
-				update_post_meta( $id, '_wp_page_template', $page[1] );
-			}
-			++$n;
-		}
+		$n = adiva_create_pages();
 		/* translators: %d: count */
 		$log[] = sprintf( __( '%d pages created.', 'adiva' ), $n );
 	}
