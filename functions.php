@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ADIVA_VERSION', '1.0.5' );
+define( 'ADIVA_VERSION', '1.0.6' );
 define( 'ADIVA_DIR', get_template_directory() );
 define( 'ADIVA_URI', get_template_directory_uri() );
 

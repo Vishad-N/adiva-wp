@@ -1411,6 +1411,8 @@ button { cursor: pointer; }
 .tile .tile__text, .tile .tile__arrow { position: relative; z-index: 2; }
 .tile:active { transform: scale(.985); }
 @media (hover: hover) and (pointer: fine) { .tile--photo:hover .tile__photo { transform: scale(1.04); } }
+/* Stacked tiles are shorter than the photos, so trim from the bottom to keep faces and earrings. */
+@media (max-width: 767px) { .tile__photo { object-position: 50% 15%; } }
 
 /* Newsletter and footer polish */
 .newsletter { border-top: 1px solid var(--c-line-gold); }

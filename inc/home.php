@@ -44,7 +44,7 @@ function adiva_home_slots(): array {
 		'fairtrade'      => $s( 'story', 'fairtrade-ladybug', array( 500 ), 1012, 1012, '', __( 'Close-up of a red and black hand-beaded ladybug coin purse', 'adiva' ) ),
 		'tile_bags'      => $s( 'tiles', 'tile-bags', array( 500 ), 810, 1012, '', __( 'Woman carrying a floral ADiva tote bag', 'adiva' ) ),
 		'tile_clothing'  => $s( 'tiles', 'tile-clothing', array( 500 ), 640, 1012, '', __( 'Model in a red dress holding a beaded ADiva bag', 'adiva' ) ),
-		'tile_jewelry'   => $s( 'tiles', '', array(), 500, 500, '', '' ),
+		'tile_jewelry'   => $s( 'tiles', 'tile-jewelry', array( 400 ), 483, 604, '', __( 'Colourful hand-beaded tassel earrings on a linen stand', 'adiva' ) ),
 		'tribe_1'        => $s( 'tribe', 'tribe-1', array( 440 ), 890, 498, 'totes', __( 'Smiling woman by the sea carrying a floral embroidered ADiva tote', 'adiva' ) ),
 		'tribe_2'        => $s( 'tribe', 'tribe-2', array( 440 ), 890, 498, 'handbags', __( 'Woman in a sun hat with a round embroidered ADiva straw bag', 'adiva' ) ),
 		'tribe_3'        => $s( 'tribe', 'tribe-3', array( 440 ), 890, 498, 'totes', __( 'Laughing woman in a pink dress with an embroidered ADiva canvas tote', 'adiva' ) ),
