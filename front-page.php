@@ -27,6 +27,9 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 
 get_template_part( 'template-parts/home/hero' );
+if ( adiva_home_section_on( 'reels' ) ) {
+	get_template_part( 'template-parts/home/reels' );
+}
 if ( adiva_home_section_on( 'featured' ) ) {
 	get_template_part( 'template-parts/home/featured-categories' );
 }

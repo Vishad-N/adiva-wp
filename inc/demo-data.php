@@ -2,12 +2,11 @@
 /**
  * Demo catalogue.
  *
- * Shown only when WooCommerce is inactive or has no published products, so a
- * fresh install previews the full design. As soon as real products exist the
- * theme uses them instead (see adiva_get_products()). Ratings here are demo
+ * Used by the local preview only. A real store never shows it unless
+ * someone turns it on, and only while there are no published products. Ratings here are demo
  * values only; live products display their real WooCommerce review average.
  *
- * Disable entirely with: add_filter( 'adiva_use_demo_products', '__return_false' );
+ * Turn on with: add_filter( 'adiva_use_demo_products', '__return_true' );
  *
  * @package adiva
  */

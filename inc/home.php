@@ -465,6 +465,7 @@ function adiva_home_customize_register( $wp_customize ): void {
 
 	$wp_customize->add_section( 'adiva_home_sections', array( 'title' => __( 'Homepage sections', 'adiva' ), 'panel' => 'adiva' ) );
 	$toggles = array(
+		'reels'       => __( 'Show Instagram reels', 'adiva' ),
 		'featured'    => __( 'Show Featured categories', 'adiva' ),
 		'bestsellers' => __( 'Show Best Sellers grid', 'adiva' ),
 		'lifestyle'   => __( 'Show Lifestyle banner', 'adiva' ),
@@ -473,7 +474,7 @@ function adiva_home_customize_register( $wp_customize ): void {
 	foreach ( $toggles as $id => $label ) {
 		$wp_customize->add_setting( 'adiva_show_' . $id, array( 'default' => true, 'sanitize_callback' => 'adiva_sanitize_checkbox' ) );
 		$wp_customize->add_control( 'adiva_show_' . $id, array( 'label' => $label, 'section' => 'adiva_home_sections', 'type' => 'checkbox' ) );
-		if ( 'lifestyle' !== $id ) {
+		if ( 'lifestyle' !== $id && 'reels' !== $id ) {
 			$wp_customize->add_setting( 'adiva_heading_' . $id, array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );
 			$wp_customize->add_control(
 				'adiva_heading_' . $id,

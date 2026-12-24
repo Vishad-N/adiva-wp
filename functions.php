@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ADIVA_VERSION', '1.0.6' );
+define( 'ADIVA_VERSION', '1.0.9' );
 define( 'ADIVA_DIR', get_template_directory() );
 define( 'ADIVA_URI', get_template_directory_uri() );
 
@@ -25,6 +25,7 @@ $adiva_includes = array(
 	'inc/woocommerce.php',    // WooCommerce integration (only when active).
 	'inc/newsletter.php',     // Footer newsletter capture.
 	'inc/setup-content.php',  // Starter page copy used by the setup tool.
+	'inc/reels.php',          // Homepage Instagram reels (Customizer).
 	'inc/pages.php',          // About, Contact, FAQ, returns and policy pages.
 	'inc/listing.php',        // Product-listing helpers for the store team.
 	'inc/admin-setup.php',    // Appearance → ADiva Setup one-click tool.

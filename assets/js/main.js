@@ -271,6 +271,16 @@
 	}
 
 	/* ---------- Wishlist ---------- */
+	// Forget drawing products saved by earlier demo visits.
+	(function () {
+		function isDemo(x) { return JSON.stringify(x).replace(/\\\//g, '/').indexOf('/images/demo/') > -1; }
+		var recent = store.get('adiva_recent', []);
+		if (recent.some(isDemo)) { store.set('adiva_recent', recent.filter(function (x) { return !isDemo(x); })); }
+		var wish = store.get('adiva_wishlist', {});
+		var stale = Object.keys(wish).filter(function (k) { return isDemo(wish[k]); });
+		if (stale.length) { stale.forEach(function (k) { delete wish[k]; }); store.set('adiva_wishlist', wish); }
+	})();
+
 	var WKEY = 'adiva_wishlist';
 	function wishlist() { return store.get(WKEY, {}); }
 	function syncWish() {
@@ -614,6 +624,30 @@
 		items.forEach(function (el) { io.observe(el); });
 	}
 
+	/* ---------- Instagram reels ----------
+	   Embeds are scaled to their card; uploaded clips play on hover or focus. */
+	function initReels() {
+		if ('ResizeObserver' in window) {
+			var ro = new ResizeObserver(function (entries) {
+				entries.forEach(function (en) {
+					// The video is about 253px wide inside a 360px embed; 249 overscans it to hide edge slivers.
+					en.target.style.setProperty('--reel-scale', en.contentRect.width / 249);
+				});
+			});
+			$$('.reel__media--embed').forEach(function (el) { ro.observe(el); });
+		}
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+		$$('.reel__media video').forEach(function (video) {
+			var box = video.parentNode;
+			function play() { var p = video.play(); if (p) { p.then(function () { box.classList.add('is-playing'); }, function () {}); } }
+			function stop() { video.pause(); box.classList.remove('is-playing'); }
+			box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { play(); } });
+			box.addEventListener('pointerleave', stop);
+			box.addEventListener('focus', play);
+			box.addEventListener('blur', stop);
+		});
+	}
+
 	/* ---------- Hero slides ----------
 	   Wide screens only (phones keep slide 1). Pauses while the tab is hidden,
 	   the hero is off screen, keyboard focus is inside it, or the visitor
@@ -763,6 +797,7 @@
 		initAddToBag();
 		initReveal();
 		initHeroSlides();
+		initReels();
 		// WooCommerce re-renders the mini cart; re-apply steppers there.
 		if (window.jQuery) { window.jQuery(doc.body).on('wc_fragments_refreshed wc_fragments_loaded', function () { initQuantity(doc); }); }
 		window.addEventListener('storage', function (e) { if (e.key === WKEY) { syncWish(); } });

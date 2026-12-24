@@ -482,6 +482,10 @@ button { cursor: pointer; }
 	position: absolute; left: 16px; bottom: 14px;
 	font-size: 10.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--c-red-ink);
 }
+.mega__feature.mega__feature--photo { overflow: hidden; background: var(--c-ink); }
+.mega__feature.mega__feature--photo img { object-fit: cover; padding: 0; }
+.mega__feature--photo::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(44, 21, 27, .82)); }
+.mega__feature--photo .mega__feature-text, .mega__feature--photo .mega__feature-cta { z-index: 1; color: var(--c-cream); }
 .mega__bag-art { position: absolute; right: 300px; bottom: 8px; width: 120px; opacity: .14; pointer-events: none; }
 @media (min-width: 1280px) {
 	.mega__list.is-multi { columns: 3; }
@@ -1468,4 +1472,43 @@ button { cursor: pointer; }
 	*, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 	.marquee__track { animation: none; }
 	.marquee { overflow-x: auto; }
+}
+
+/* ---------- Instagram reels ---------- */
+.reels { background: radial-gradient(60% 70% at 8% 0%, rgba(246, 201, 196, .42), transparent 70%), radial-gradient(55% 65% at 95% 100%, rgba(246, 217, 168, .45), transparent 70%); }
+.reels + .section { padding-top: var(--section); }
+.reels__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 28px; }
+.reels__follow { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 1px solid var(--c-ink); border-radius: 999px; font-size: 13px; font-weight: 600; }
+.reels__follow:focus-visible { outline: 2px solid var(--c-red-ink); outline-offset: 3px; }
+.reels__rail { list-style: none; margin: 0 calc(var(--gutter) * -1); padding: 12px var(--gutter) 28px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); }
+.reel { flex: 0 0 min(72vw, 260px); scroll-snap-align: start; }
+.reel__card { margin: 0; padding: 8px 8px 0; border-radius: 24px; background: var(--c-paper); box-shadow: var(--shadow-soft); border: 1px solid var(--c-line-gold); transition: transform .24s var(--ease-out), box-shadow .24s var(--ease-out); }
+.reel__media { display: block; position: relative; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: linear-gradient(160deg, #F6C9C4, #F6D9A8); }
+.reel__media img, .reel__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel__media img { transition: transform .5s var(--ease-out); }
+.reel__media video { opacity: 0; transition: opacity .2s ease; }
+.reel__media.is-playing video { opacity: 1; }
+.reel__media:focus-visible { outline: 3px solid var(--c-red-ink); outline-offset: 2px; }
+/* The embed is drawn 360px wide, then scaled and shifted so only the 9:16 video shows (header 54px, side bars cropped). */
+.reel__media--embed iframe { position: absolute; top: 0; left: 0; width: 360px; height: 620px; border: 0; transform-origin: 0 0; transform: scale(var(--reel-scale, 1)) translate(-55.5px, -58px); }
+.reel__play { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px; border-radius: 50%; background: rgba(44, 21, 27, .55); transition: opacity .2s ease; }
+.reel__play::after { content: ""; position: absolute; left: 21px; top: 17px; border: 9px solid transparent; border-left: 14px solid #fff; border-right: 0; }
+.reel__media.is-playing .reel__play { opacity: 0; }
+.reel__caption { display: flex; flex-direction: column; gap: 6px; padding: 12px 8px 14px; }
+.reel__caption span:first-child { font-family: var(--f-serif); font-size: 19px; font-weight: 600; line-height: 1.15; min-height: 2.3em; }
+.reel__caption a { align-self: flex-start; min-height: 24px; font-size: 12px; font-weight: 700; color: var(--c-red-ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 1100px) {
+	.reels__rail { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 20px 0 8px; overflow: visible; }
+	.reel:nth-child(even) { translate: 0 20px; }
+}
+@media (hover: hover) and (pointer: fine) {
+	.reel__card:hover, .reel__card:focus-within { transform: translateY(-8px) rotate(-1deg); box-shadow: 0 30px 50px -26px rgba(44, 21, 27, .45); }
+	.reel:nth-child(even) .reel__card:hover, .reel:nth-child(even) .reel__card:focus-within { transform: translateY(-8px) rotate(1deg); }
+	.reel__media:hover img { transform: scale(1.05); }
+	.reels__follow:hover { background: var(--c-ink); color: var(--c-cream); }
+}
+.reels__follow:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+	.reel__card, .reel__media img { transition: none; }
+	.reel__card:hover, .reel__card:focus-within, .reel:nth-child(even) .reel__card:hover, .reel:nth-child(even) .reel__card:focus-within, .reel__media:hover img { transform: none; }
 }

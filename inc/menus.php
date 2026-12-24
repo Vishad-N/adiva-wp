@@ -216,7 +216,7 @@ function adiva_menu_tree(): array {
  */
 function adiva_primary_nav(): void {
 	$tree = adiva_menu_tree();
-	$arts = array( 'dress', 'shoulder', 'tote', 'kaftan', 'earrings', 'clutch', 'round', 'beach' );
+	$arts = array( 'dress', 'shoulder', 'tote', 'kaftan', 'earrings', 'clutch', 'round' );
 	?>
 	<nav class="primary-nav" aria-label="<?php esc_attr_e( 'Primary', 'adiva' ); ?>">
 		<ul class="primary-nav__list">
@@ -245,9 +245,11 @@ function adiva_primary_nav(): void {
 								<?php
 								$art = $feat['art'] ?? $arts[ $i % count( $arts ) ];
 								$bg  = $feat['bg'] ?? '#F0EBE3';
+								// A photo in images/menu/ replaces the drawing of the same name.
+								$photo = file_exists( get_theme_file_path( 'assets/images/menu/' . $art . '.webp' ) );
 								?>
-								<a class="mega__feature" href="<?php echo esc_url( $node['url'] ); ?>" style="--tint:<?php echo esc_attr( $bg ); ?>" tabindex="-1">
-									<img src="<?php echo esc_url( adiva_asset( 'images/demo/' . $art . '.svg' ) ); ?>" alt="" width="300" height="300" loading="lazy" decoding="async">
+								<a class="mega__feature<?php echo $photo ? ' mega__feature--photo' : ''; ?>" href="<?php echo esc_url( $node['url'] ); ?>" style="--tint:<?php echo esc_attr( $bg ); ?>" tabindex="-1">
+									<img src="<?php echo esc_url( adiva_asset( $photo ? 'images/menu/' . $art . '.webp' : 'images/demo/' . $art . '.svg' ) . '?ver=' . ADIVA_VERSION ); ?>" alt="" width="320" height="400" loading="lazy" decoding="async">
 									<span class="mega__feature-text"><?php echo esc_html( $feat['text'] ?? $node['label'] ); ?></span>
 									<span class="mega__feature-cta"><?php esc_html_e( 'Shop now', 'adiva' ); ?></span>
 								</a>

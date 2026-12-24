@@ -40,7 +40,7 @@ function adiva_has_real_products(): bool {
  * Should the demo catalogue be used?
  */
 function adiva_using_demo(): bool {
-	return ! adiva_has_real_products() && apply_filters( 'adiva_use_demo_products', true );
+	return ! adiva_has_real_products() && apply_filters( 'adiva_use_demo_products', false );
 }
 
 /**

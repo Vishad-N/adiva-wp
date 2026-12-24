@@ -35,6 +35,7 @@ if ( '/' !== $adiva_uri && is_file( $adiva_root . $adiva_uri ) ) {
 require __DIR__ . '/wp-shim.php';
 require $adiva_root . '/functions.php';
 do_action( 'after_setup_theme' );
+add_filter( 'adiva_use_demo_products', static function () { return true; } ); // The preview has no WooCommerce.
 
 // Real products from the live store, if fetched (dev-preview/fetch-live-products.py).
 // Preview only: sample social links so the footer icons show (the real site uses Customize → Brand & Social).
